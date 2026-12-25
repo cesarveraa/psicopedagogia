@@ -1,0 +1,2019 @@
+{
+ "materias": [
+  {
+   "slug": "introduccion-a-la-psicopedagogia",
+   "nombre": "Introducción a la Psicopedagogía",
+   "area": "base",
+   "creditos": 4,
+   "texto": "Qué hace un psicopedagogo, de dónde viene la profesión y cómo se reparte en sus cuatro áreas.",
+   "semestre": 1,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "07:15",
+       "fin": "08:45"
+      }
+     ],
+     "docente": "Teresa Aliaga",
+     "aula": "A-100"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "16:15",
+       "fin": "17:45"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "16:15",
+       "fin": "17:45"
+      }
+     ],
+     "docente": "Marcos Villalobos",
+     "aula": "B-113"
+    }
+   ]
+  },
+  {
+   "slug": "psicologia-general",
+   "nombre": "Psicología General",
+   "area": "base",
+   "creditos": 4,
+   "texto": "Atención, memoria, emoción y motivación: los procesos que están detrás de todo aprendizaje.",
+   "semestre": 1,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "07:15",
+       "fin": "08:45"
+      }
+     ],
+     "docente": "Marcos Villalobos",
+     "aula": "B-107"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "16:15",
+       "fin": "17:45"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "16:15",
+       "fin": "17:45"
+      }
+     ],
+     "docente": "Noemí Cárdenas",
+     "aula": "C-120"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Viernes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Julián Peredo",
+     "aula": "A-109"
+    }
+   ]
+  },
+  {
+   "slug": "pedagogia-general",
+   "nombre": "Pedagogía General",
+   "area": "educativa",
+   "creditos": 4,
+   "texto": "Las grandes ideas sobre enseñar y aprender, y qué queda de ellas en un aula de hoy.",
+   "semestre": 1,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-114"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Noemí Cárdenas",
+     "aula": "A-103"
+    }
+   ]
+  },
+  {
+   "slug": "comunicacion-oral-y-escrita",
+   "nombre": "Comunicación Oral y Escrita",
+   "area": "base",
+   "creditos": 3,
+   "texto": "Escribir informes que se entiendan y hablar con familias, docentes y equipos.",
+   "semestre": 1,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Julián Peredo",
+     "aula": "A-121"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Ruth Mamani",
+     "aula": "B-110"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Sábado",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Sábado",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Esteban Ríos",
+     "aula": "C-123"
+    }
+   ]
+  },
+  {
+   "slug": "desarrollo-infantil",
+   "nombre": "Desarrollo Infantil",
+   "area": "base",
+   "creditos": 4,
+   "texto": "Cómo crecen el lenguaje, el movimiento y el pensamiento en la infancia.",
+   "requisito": "Psicología General",
+   "semestre": 2,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Ruth Mamani",
+     "aula": "B-104"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Esteban Ríos",
+     "aula": "C-117"
+    }
+   ]
+  },
+  {
+   "slug": "teorias-del-aprendizaje",
+   "nombre": "Teorías del Aprendizaje",
+   "area": "educativa",
+   "creditos": 4,
+   "texto": "Del conductismo al constructivismo, con ejemplos para reconocer cada una en la práctica.",
+   "requisito": "Pedagogía General",
+   "semestre": 2,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-111"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Noemí Cárdenas",
+     "aula": "A-100"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Viernes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Julián Peredo",
+     "aula": "B-113"
+    }
+   ]
+  },
+  {
+   "slug": "neurociencias-y-aprendizaje",
+   "nombre": "Neurociencias y Aprendizaje",
+   "area": "clinica",
+   "creditos": 4,
+   "texto": "Qué se sabe del cerebro que aprende, y qué mitos conviene dejar atrás.",
+   "requisito": "Psicología General",
+   "semestre": 2,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "10:45",
+       "fin": "12:15"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Teresa Aliaga",
+     "aula": "A-118"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Marcos Villalobos",
+     "aula": "B-107"
+    }
+   ]
+  },
+  {
+   "slug": "sociologia-de-la-educacion",
+   "nombre": "Sociología de la Educación",
+   "area": "social",
+   "creditos": 3,
+   "texto": "La escuela vista desde su comunidad: desigualdad, cultura y acceso.",
+   "semestre": 2,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "10:45",
+       "fin": "12:15"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Esteban Ríos",
+     "aula": "B-101"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-114"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Sábado",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Sábado",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Ruth Mamani",
+     "aula": "A-103"
+    }
+   ]
+  },
+  {
+   "slug": "adolescencia-y-adultez",
+   "nombre": "Adolescencia y Adultez",
+   "area": "base",
+   "creditos": 4,
+   "texto": "Aprender después de la infancia: identidad, estudio, trabajo y vejez.",
+   "requisito": "Desarrollo Infantil",
+   "semestre": 3,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "10:45",
+       "fin": "12:15"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Teresa Aliaga",
+     "aula": "C-108"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Marcos Villalobos",
+     "aula": "A-121"
+    }
+   ]
+  },
+  {
+   "slug": "didactica-general",
+   "nombre": "Didáctica General",
+   "area": "educativa",
+   "creditos": 4,
+   "texto": "Planificar una clase completa: objetivo, actividad, materiales y evaluación.",
+   "requisito": "Teorías del Aprendizaje",
+   "semestre": 3,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "10:45",
+       "fin": "12:15"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Noemí Cárdenas",
+     "aula": "A-115"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Julián Peredo",
+     "aula": "B-104"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Viernes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-117"
+    }
+   ]
+  },
+  {
+   "slug": "estadistica-para-la-educacion",
+   "nombre": "Estadística para la Educación",
+   "area": "base",
+   "creditos": 4,
+   "texto": "Leer resultados, comparar grupos y no sacar conclusiones de más.",
+   "semestre": 3,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "07:15",
+       "fin": "08:45"
+      }
+     ],
+     "docente": "Noemí Cárdenas",
+     "aula": "B-122"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "16:15",
+       "fin": "17:45"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "16:15",
+       "fin": "17:45"
+      }
+     ],
+     "docente": "Julián Peredo",
+     "aula": "C-111"
+    }
+   ]
+  },
+  {
+   "slug": "educacion-intercultural",
+   "nombre": "Educación Intercultural",
+   "area": "social",
+   "creditos": 3,
+   "texto": "Trabajar con varias lenguas y saberes en un mismo grupo.",
+   "requisito": "Sociología de la Educación",
+   "semestre": 3,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "07:15",
+       "fin": "08:45"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-105"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "16:15",
+       "fin": "17:45"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "16:15",
+       "fin": "17:45"
+      }
+     ],
+     "docente": "Ruth Mamani",
+     "aula": "A-118"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Sábado",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Sábado",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Esteban Ríos",
+     "aula": "B-107"
+    }
+   ]
+  },
+  {
+   "slug": "dificultades-de-la-lectura-y-escritura",
+   "nombre": "Dificultades de la Lectura y Escritura",
+   "area": "clinica",
+   "creditos": 5,
+   "texto": "Reconocer señales de dislexia y otras dificultades, y elegir cómo apoyar.",
+   "requisito": "Neurociencias y Aprendizaje",
+   "semestre": 4,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "07:15",
+       "fin": "08:45"
+      }
+     ],
+     "docente": "Teresa Aliaga",
+     "aula": "A-112"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "16:15",
+       "fin": "17:45"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "16:15",
+       "fin": "17:45"
+      }
+     ],
+     "docente": "Marcos Villalobos",
+     "aula": "B-101"
+    }
+   ]
+  },
+  {
+   "slug": "evaluacion-psicopedagogica",
+   "nombre": "Evaluación Psicopedagógica",
+   "area": "clinica",
+   "creditos": 5,
+   "texto": "Entrevista, observación y pruebas: reunir información antes de opinar.",
+   "requisito": "Estadística para la Educación",
+   "semestre": 4,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "07:15",
+       "fin": "08:45"
+      }
+     ],
+     "docente": "Marcos Villalobos",
+     "aula": "B-119"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "16:15",
+       "fin": "17:45"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "16:15",
+       "fin": "17:45"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-108"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Viernes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Teresa Aliaga",
+     "aula": "A-121"
+    }
+   ]
+  },
+  {
+   "slug": "curriculo-y-planificacion",
+   "nombre": "Currículo y Planificación",
+   "area": "educativa",
+   "creditos": 4,
+   "texto": "Cómo se decide qué se enseña, y cómo adaptarlo a quien lo necesita.",
+   "requisito": "Didáctica General",
+   "semestre": 4,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-102"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Noemí Cárdenas",
+     "aula": "A-115"
+    }
+   ]
+  },
+  {
+   "slug": "metodologia-de-la-investigacion",
+   "nombre": "Metodología de la Investigación",
+   "area": "base",
+   "creditos": 4,
+   "texto": "De una pregunta a un estudio que se pueda hacer con lo que hay.",
+   "requisito": "Estadística para la Educación",
+   "semestre": 4,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "A-109"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Teresa Aliaga",
+     "aula": "B-122"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Sábado",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Sábado",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Marcos Villalobos",
+     "aula": "C-111"
+    }
+   ]
+  },
+  {
+   "slug": "dificultades-en-matematica",
+   "nombre": "Dificultades en Matemática",
+   "area": "clinica",
+   "creditos": 5,
+   "texto": "Discalculia, ansiedad ante los números y maneras de volver a empezar.",
+   "requisito": "Evaluación Psicopedagógica",
+   "semestre": 5,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Marcos Villalobos",
+     "aula": "B-116"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-105"
+    }
+   ]
+  },
+  {
+   "slug": "educacion-inclusiva",
+   "nombre": "Educación Inclusiva",
+   "area": "educativa",
+   "creditos": 5,
+   "texto": "Diseñar para todos desde el principio, en vez de corregir después.",
+   "requisito": "Currículo y Planificación",
+   "semestre": 5,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-123"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Noemí Cárdenas",
+     "aula": "A-112"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Viernes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Julián Peredo",
+     "aula": "B-101"
+    }
+   ]
+  },
+  {
+   "slug": "psicopedagogia-comunitaria",
+   "nombre": "Psicopedagogía Comunitaria",
+   "area": "social",
+   "creditos": 4,
+   "texto": "Diagnóstico y proyectos junto a un barrio, un centro o una comunidad.",
+   "requisito": "Educación Intercultural",
+   "semestre": 5,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "10:45",
+       "fin": "12:15"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Ruth Mamani",
+     "aula": "A-106"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Esteban Ríos",
+     "aula": "B-119"
+    }
+   ]
+  },
+  {
+   "slug": "aprendizaje-en-adultos",
+   "nombre": "Aprendizaje en Adultos",
+   "area": "laboral",
+   "creditos": 4,
+   "texto": "Qué cambia cuando quien aprende ya tiene experiencia, horarios y dudas propias.",
+   "requisito": "Adolescencia y Adultez",
+   "semestre": 5,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "10:45",
+       "fin": "12:15"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "B-113"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Carla Montenegro",
+     "aula": "C-102"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Sábado",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Sábado",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "A-115"
+    }
+   ]
+  },
+  {
+   "slug": "intervencion-clinica-i",
+   "nombre": "Intervención Clínica I",
+   "area": "clinica",
+   "creditos": 5,
+   "texto": "Del informe al plan: metas, sesiones y seguimiento.",
+   "requisito": "Dificultades en Matemática",
+   "semestre": 6,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "10:45",
+       "fin": "12:15"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-120"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Teresa Aliaga",
+     "aula": "A-109"
+    }
+   ]
+  },
+  {
+   "slug": "entornos-virtuales-de-aprendizaje",
+   "nombre": "Entornos Virtuales de Aprendizaje",
+   "area": "educativa",
+   "creditos": 4,
+   "texto": "Armar un curso en línea que la gente termine.",
+   "requisito": "Currículo y Planificación",
+   "semestre": 6,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "10:45",
+       "fin": "12:15"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Noemí Cárdenas",
+     "aula": "A-103"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Julián Peredo",
+     "aula": "B-116"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Viernes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-105"
+    }
+   ]
+  },
+  {
+   "slug": "orientacion-familiar",
+   "nombre": "Orientación Familiar",
+   "area": "social",
+   "creditos": 4,
+   "texto": "Conversar con las familias y encontrar acuerdos posibles.",
+   "requisito": "Psicopedagogía Comunitaria",
+   "semestre": 6,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "07:15",
+       "fin": "08:45"
+      }
+     ],
+     "docente": "Esteban Ríos",
+     "aula": "B-110"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "16:15",
+       "fin": "17:45"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "16:15",
+       "fin": "17:45"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-123"
+    }
+   ]
+  },
+  {
+   "slug": "diseno-de-capacitaciones",
+   "nombre": "Diseño de Capacitaciones",
+   "area": "laboral",
+   "creditos": 4,
+   "texto": "Detectar qué falta aprender en un equipo y diseñar cómo lograrlo.",
+   "requisito": "Aprendizaje en Adultos",
+   "semestre": 6,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "07:15",
+       "fin": "08:45"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-117"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "16:15",
+       "fin": "17:45"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "16:15",
+       "fin": "17:45"
+      }
+     ],
+     "docente": "Carla Montenegro",
+     "aula": "A-106"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Sábado",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Sábado",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "B-119"
+    }
+   ]
+  },
+  {
+   "slug": "intervencion-clinica-ii",
+   "nombre": "Intervención Clínica II",
+   "area": "clinica",
+   "creditos": 5,
+   "texto": "Casos completos, con supervisión y trabajo con otros profesionales.",
+   "requisito": "Intervención Clínica I",
+   "semestre": 7,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "07:15",
+       "fin": "08:45"
+      }
+     ],
+     "docente": "Teresa Aliaga",
+     "aula": "A-100"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "16:15",
+       "fin": "17:45"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "16:15",
+       "fin": "17:45"
+      }
+     ],
+     "docente": "Marcos Villalobos",
+     "aula": "B-113"
+    }
+   ]
+  },
+  {
+   "slug": "orientacion-vocacional",
+   "nombre": "Orientación Vocacional",
+   "area": "laboral",
+   "creditos": 4,
+   "texto": "Acompañar a quien elige una carrera, un oficio o un cambio.",
+   "requisito": "Diseño de Capacitaciones",
+   "semestre": 7,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "07:15",
+       "fin": "08:45"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "B-107"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "16:15",
+       "fin": "17:45"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "16:15",
+       "fin": "17:45"
+      }
+     ],
+     "docente": "Carla Montenegro",
+     "aula": "C-120"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Viernes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "A-109"
+    }
+   ]
+  },
+  {
+   "slug": "gestion-de-proyectos-educativos",
+   "nombre": "Gestión de Proyectos Educativos",
+   "area": "social",
+   "creditos": 4,
+   "texto": "Presupuesto, equipo, tiempos e indicadores de un proyecto real.",
+   "requisito": "Orientación Familiar",
+   "semestre": 7,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-114"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Ruth Mamani",
+     "aula": "A-103"
+    }
+   ]
+  },
+  {
+   "slug": "taller-de-investigacion",
+   "nombre": "Taller de Investigación",
+   "area": "base",
+   "creditos": 4,
+   "texto": "Preparar el perfil de grado con ayuda y con fechas.",
+   "requisito": "Metodología de la Investigación",
+   "semestre": 7,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Julián Peredo",
+     "aula": "A-121"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Ruth Mamani",
+     "aula": "B-110"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Sábado",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Sábado",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Esteban Ríos",
+     "aula": "C-123"
+    }
+   ]
+  },
+  {
+   "slug": "practica-profesional",
+   "nombre": "Práctica Profesional",
+   "area": "educativa",
+   "creditos": 8,
+   "texto": "Un semestre en un colegio, un centro o una institución, con acompañamiento.",
+   "requisito": "Intervención Clínica II",
+   "semestre": 8,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Julián Peredo",
+     "aula": "B-104"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-117"
+    }
+   ]
+  },
+  {
+   "slug": "etica-profesional",
+   "nombre": "Ética Profesional",
+   "area": "base",
+   "creditos": 3,
+   "texto": "Confidencialidad, límites y decisiones difíciles.",
+   "semestre": 8,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Esteban Ríos",
+     "aula": "C-111"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Carla Montenegro",
+     "aula": "A-100"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      },
+      {
+       "dia": "Viernes",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "B-113"
+    }
+   ]
+  },
+  {
+   "slug": "seminario-de-grado",
+   "nombre": "Seminario de Grado",
+   "area": "base",
+   "creditos": 5,
+   "texto": "Cerrar y defender el trabajo final.",
+   "requisito": "Taller de Investigación",
+   "semestre": 8,
+   "optativa": false,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "10:45",
+       "fin": "12:15"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Carla Montenegro",
+     "aula": "A-118"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "B-107"
+    }
+   ]
+  },
+  {
+   "slug": "lengua-de-senas",
+   "nombre": "Lengua de Señas",
+   "area": "social",
+   "creditos": 3,
+   "texto": "Bases de la lengua de señas para comunicarte en el aula y en la consulta.",
+   "semestre": 5,
+   "optativa": true,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "10:45",
+       "fin": "12:15"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Esteban Ríos",
+     "aula": "B-101"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-114"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Sábado",
+       "inicio": "07:15",
+       "fin": "08:45"
+      },
+      {
+       "dia": "Sábado",
+       "inicio": "09:00",
+       "fin": "10:30"
+      }
+     ],
+     "docente": "Ruth Mamani",
+     "aula": "A-103"
+    }
+   ]
+  },
+  {
+   "slug": "juego-y-aprendizaje",
+   "nombre": "Juego y Aprendizaje",
+   "area": "educativa",
+   "creditos": 3,
+   "texto": "Diseñar y probar juegos que enseñen algo de verdad.",
+   "semestre": 5,
+   "optativa": true,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "10:45",
+       "fin": "12:15"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-108"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Noemí Cárdenas",
+     "aula": "A-121"
+    }
+   ]
+  },
+  {
+   "slug": "arte-y-expresion",
+   "nombre": "Arte y Expresión",
+   "area": "clinica",
+   "creditos": 3,
+   "texto": "Dibujo, cuerpo y música como formas de contar lo que cuesta decir.",
+   "semestre": 5,
+   "optativa": true,
+   "paralelos": [
+    {
+     "letra": "A",
+     "clases": [
+      {
+       "dia": "Martes",
+       "inicio": "10:45",
+       "fin": "12:15"
+      },
+      {
+       "dia": "Jueves",
+       "inicio": "10:45",
+       "fin": "12:15"
+      }
+     ],
+     "docente": "Teresa Aliaga",
+     "aula": "A-115"
+    },
+    {
+     "letra": "B",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "14:30",
+       "fin": "16:00"
+      },
+      {
+       "dia": "Miércoles",
+       "inicio": "14:30",
+       "fin": "16:00"
+      }
+     ],
+     "docente": "Marcos Villalobos",
+     "aula": "B-104"
+    },
+    {
+     "letra": "C",
+     "clases": [
+      {
+       "dia": "Lunes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      },
+      {
+       "dia": "Viernes",
+       "inicio": "18:00",
+       "fin": "19:30"
+      }
+     ],
+     "docente": "Hugo Salvatierra",
+     "aula": "C-117"
+    }
+   ]
+  }
+ ],
+ "docentes": [
+  {
+   "nombre": "Teresa Aliaga",
+   "area": "clinica",
+   "tema": "Dificultades de lectura y escritura"
+  },
+  {
+   "nombre": "Marcos Villalobos",
+   "area": "clinica",
+   "tema": "Evaluación del aprendizaje"
+  },
+  {
+   "nombre": "Noemí Cárdenas",
+   "area": "educativa",
+   "tema": "Didáctica y aula inclusiva"
+  },
+  {
+   "nombre": "Julián Peredo",
+   "area": "educativa",
+   "tema": "Educación virtual"
+  },
+  {
+   "nombre": "Ruth Mamani",
+   "area": "social",
+   "tema": "Educación comunitaria e intercultural"
+  },
+  {
+   "nombre": "Esteban Ríos",
+   "area": "social",
+   "tema": "Trabajo con familias"
+  },
+  {
+   "nombre": "Carla Montenegro",
+   "area": "laboral",
+   "tema": "Capacitación de adultos"
+  },
+  {
+   "nombre": "Hugo Salvatierra",
+   "area": "base",
+   "tema": "Investigación y estadística"
+  }
+ ],
+ "areas": {
+  "clinica": {
+   "nombre": "Clínica",
+   "lema": "Cuando aprender cuesta",
+   "texto": "Evalúa cómo aprende una persona, encuentra dónde está la dificultad y arma con ella un plan de apoyo.",
+   "donde": "Gabinetes psicopedagógicos, centros de salud y consulta privada."
+  },
+  "educativa": {
+   "nombre": "Educativa",
+   "lema": "Dentro del aula",
+   "texto": "Trabaja con docentes para que la clase funcione para todos, también para quien necesita otra forma de aprender.",
+   "donde": "Colegios, universidades y proyectos de educación virtual."
+  },
+  "social": {
+   "nombre": "Social",
+   "lema": "Aprender fuera del colegio",
+   "texto": "Lleva la educación a barrios, familias y comunidades, con programas pensados junto a la gente.",
+   "donde": "Fundaciones, municipios y programas comunitarios."
+  },
+  "laboral": {
+   "nombre": "Laboral",
+   "lema": "Aprender en el trabajo",
+   "texto": "Diseña capacitaciones y acompaña a los equipos cuando tienen que aprender algo nuevo.",
+   "donde": "Empresas, instituciones públicas y centros de capacitación."
+  }
+ },
+ "noticias": [
+  {
+   "slug": "feria-de-juegos-que-ensenan",
+   "titulo": "Una tarde de juegos que enseñan",
+   "fecha": "2026-11-20",
+   "area": "educativa",
+   "resumen": "Estudiantes de Juego y Aprendizaje llevan al patio doce juegos hechos con cartón, tapitas y hojas recicladas.",
+   "parrafos": [
+    "Doce equipos presentaron juegos para practicar sílabas, sumas, memoria y turnos. La regla era una sola: que cualquier docente pudiera hacerlos con materiales de casa.",
+    "El favorito fue una carrera de fracciones en la que avanza quien explica su jugada, no quien contesta más rápido.",
+    "Las instrucciones de cada juego quedan disponibles para quien quiera repetirlos en su curso."
+   ]
+  },
+  {
+   "slug": "taller-leer-sin-miedo",
+   "titulo": "Taller: leer sin miedo",
+   "fecha": "2026-11-06",
+   "area": "clinica",
+   "resumen": "Cuatro encuentros para familias y docentes sobre cómo acompañar a quien le cuesta leer.",
+   "parrafos": [
+    "Leer en voz alta frente al curso puede ser un mal momento para quien tiene dificultades. El taller propone otras maneras de practicar, en casa y en el aula.",
+    "Se trabajan señales de alerta, textos cortos, lectura compartida y cuándo conviene pedir una evaluación.",
+    "No hace falta saber del tema. Alcanza con traer un libro que le guste a la persona a la que acompañas."
+   ]
+  },
+  {
+   "slug": "biblioteca-del-barrio",
+   "titulo": "Una biblioteca que se mueve por el barrio",
+   "fecha": "2026-10-16",
+   "area": "social",
+   "resumen": "El proyecto de Psicopedagogía Comunitaria suma una segunda ruta los sábados.",
+   "parrafos": [
+    "Una carretilla, ochenta libros y un toldo. Así empezó la biblioteca móvil que cada sábado se instala en una plaza distinta.",
+    "En la nueva ruta, los vecinos eligen qué libros vuelven y cuáles se cambian. También hay cuentos contados en aymara."
+   ]
+  },
+  {
+   "slug": "elegir-carrera-sin-apuro",
+   "titulo": "Elegir carrera, sin apuro",
+   "fecha": "2026-09-25",
+   "area": "laboral",
+   "resumen": "Orientación Vocacional abre conversaciones cortas para estudiantes de último año de colegio.",
+   "parrafos": [
+    "No es un test que te dice qué estudiar. Son treinta minutos para ordenar lo que te gusta, lo que se te da bien y lo que necesitas averiguar.",
+    "Cada persona se va con tres preguntas para hacerle a alguien que trabaje en lo que le interesa."
+   ]
+  },
+  {
+   "slug": "como-armar-tu-semestre",
+   "titulo": "Cómo armar tu semestre sin sufrir",
+   "fecha": "2026-08-14",
+   "area": "base",
+   "resumen": "Tres consejos de Pulpi antes de elegir materias.",
+   "parrafos": [
+    "Primero, mira los requisitos. Una materia que te abre otras dos vale más que una suelta.",
+    "Segundo, no llenes todos los huecos. Un horario apretado se ve ordenado en el papel y pesa en octubre.",
+    "Tercero, prueba varias combinaciones en el armador de horarios antes de decidir. Para eso está."
+   ]
+  }
+ ],
+ "productos": [
+  {
+   "id": "polera",
+   "nombre": "Polera de Pulpi",
+   "precio": 75,
+   "texto": "Algodón, de la S a la XL.",
+   "imagen": "polera.png"
+  },
+  {
+   "id": "taza",
+   "nombre": "Taza de estudio",
+   "precio": 40,
+   "texto": "Para las noches de informe.",
+   "imagen": "taza.png"
+  },
+  {
+   "id": "libreta",
+   "nombre": "Libreta de observación",
+   "precio": 35,
+   "texto": "Cien hojas, con margen para notas.",
+   "imagen": "libreta.png"
+  },
+  {
+   "id": "bolsa",
+   "nombre": "Bolsa de tela",
+   "precio": 45,
+   "texto": "Aguanta tres libros y un táper.",
+   "imagen": "bolsa.png"
+  },
+  {
+   "id": "stickers",
+   "nombre": "Stickers",
+   "precio": 15,
+   "texto": "Ocho Pulpis, uno por brazo.",
+   "imagen": "stickers.png"
+  },
+  {
+   "id": "kit",
+   "nombre": "Kit de sílabas",
+   "precio": 60,
+   "texto": "Ochenta fichas de madera para jugar a leer.",
+   "imagen": "kit.png"
+  }
+ ]
+}

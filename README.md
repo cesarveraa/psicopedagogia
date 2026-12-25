@@ -47,11 +47,14 @@ src/
   layouts/       cabecera, pie y datos para buscadores
   componentes/   lista de materias y tarjeta de noticia
   estilos/       base.css
+version-original/  la aplicación de 2024, con servidor y panel
 ```
 
 ## Historia
 
-Nació en 2024 como proyecto final de Tecnología Web 1, para un cliente real: la dirección de Psicopedagogía de la UCB La Paz. Aquella versión usaba MongoDB, Express, React y Node, y tenía cuentas, panel de administración y tienda.
+Nació en 2024 como proyecto final de Tecnología Web 1, para un cliente real: la dirección de Psicopedagogía de la UCB La Paz. Aquella versión usaba MongoDB, Express, React y Node, y tenía cuentas, panel de administración, editor de noticias y tienda. Está en [`version-original/`](version-original/) y todavía se puede correr.
+
+![Versión original](docs/version-original.png)
 
 Esta versión conserva a Pulpi, el armador de horarios, la Psicopedia y la tienda. Se agregó un diseño nuevo, las condiciones del horario con sus explicaciones y páginas listas para buscadores.
 
