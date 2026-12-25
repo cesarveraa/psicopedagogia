@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import ListaMaterias from '../componentes/ListaMaterias.astro';
+import { AREAS, DOCENTES, MATERIAS, nombreArea } from '../datos/carrera';
+const semestres = Array.from({ length: 8 }, (_, i) => MATERIAS.filter((m) => m.semestre === i + 1 && !m.optativa));
+const creditos = semestres.flat().reduce((s, m) => s + m.creditos, 0);
+const graduacion = [
+  ['Tesis', 'Una investigación propia, con una pregunta que nadie respondió por ti.'],
+  ['Proyecto de grado', 'Una solución para una institución, de la idea a la propuesta completa.'],
+  ['Trabajo dirigido', 'Un trabajo dentro de una institución, con un tutor de cada lado.'],
+  ['Excelencia', 'Para quien mantuvo un promedio sobresaliente durante toda la carrera.'],
+];
+---
+<Base titulo="La carrera" descripcion="Las cuatro áreas de la Psicopedagogía, una malla de ocho semestres con sus materias, optativas, docentes y formas de graduarse. Proyecto estudiantil.">
+  <div class="mar corto"><div class="ancho"><h1>La carrera</h1><p>Ocho semestres para aprender cómo aprenden los demás. Al terminar puedes crear, llevar adelante y evaluar propuestas educativas, presenciales o virtuales.</p></div></div>
+
+  <section class="ancho" aria-labelledby="areas">
+    <h2 id="areas" class="grande">Las cuatro áreas</h2>
+    <div class="areas">
+      {Object.entries(AREAS).map(([id, a]) => <div class={`area ${id}`} id={id}><h3>{a.nombre}</h3><p class="lema">{a.lema}</p><p>{a.texto}</p><p><strong>Dónde se trabaja:</strong> {a.donde}</p></div>)}
+    </div>
+  </section>
+
+  <section class="ancho" aria-labelledby="malla">
+    <h2 id="malla" class="grande">Malla curricular</h2>
+    <p>{creditos} créditos en {semestres.flat().length} materias. El color dice a qué área pertenece cada una.</p>
+    <ul class="leyenda">{(['base', 'clinica', 'educativa', 'social', 'laboral'] as const).map((a) => <li><i class={a} />{nombreArea(a)}</li>)}</ul>
+    <ol class="malla">{semestres.map((ms, i) => <li><h3>Semestre {i + 1}</h3><ListaMaterias materias={ms} /></li>)}</ol>
+    <h3 class="sub">Optativas, desde el quinto semestre</h3>
+    <ListaMaterias materias={MATERIAS.filter((m) => m.optativa)} />
+  </section>
+
+  <section class="ancho" aria-labelledby="grado">
+    <h2 id="grado" class="grande">Formas de graduarte</h2>
+    <dl class="graduacion">{graduacion.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+  </section>
+
+  <section class="ancho" aria-labelledby="docentes">
+    <h2 id="docentes" class="grande">Docentes</h2>
+    <ul class="docentes">{DOCENTES.map((d) => <li><span class={d.area} aria-hidden="true">{d.nombre.split(' ').map((p) => p[0]).join('')}</span><div><strong>{d.nombre}</strong><p>{d.tema}</p></div></li>)}</ul>
+  </section>
+</Base>

@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/gabarito/wght.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../estilos/base.css';
+
+interface Props { titulo: string; descripcion: string; claro?: boolean; imprime?: boolean }
+const { titulo, descripcion, claro = false } = Astro.props;
+const ruta = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const canonica = new URL(ruta, Astro.site).href.replace(/(?<=\w)\/$/, '');
+const enlaces = [['/carrera', 'La carrera'], ['/horarios', 'Arma tu horario'], ['/noticias', 'Noticias'], ['/psicopedia', 'Psicopedia'], ['/tienda', 'Tienda']];
+const nombre = ruta === '/' ? titulo : `${titulo} | Psicopedagogía`;
+---
+<!doctype html>
+<html lang="es-BO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{nombre}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0a4a5c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_BO" />
+    <meta property="og:site_name" content="Psicopedagogía, proyecto estudiantil" />
+    <meta property="og:title" content={nombre} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={new URL('/compartir.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="cabeza" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <header class:list={['cabecera', { claro }]}>
+      <a class="marca" href="/"><img src="/escudo.webp" alt="Escudo de la Universidad Católica Boliviana San Pablo" width="42" height="56" /><span>Psicopedagogía</span></a>
+      <nav aria-label="Principal">
+        {enlaces.map(([a, t]) => <a href={a} aria-current={ruta.startsWith(a) ? 'page' : undefined}>{t}</a>)}
+      </nav>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="pie">
+      <img src="/pulpi.webp" alt="" width="110" height="99" loading="lazy" />
+      <div>
+        <p><strong>Proyecto estudiantil.</strong> No es la página oficial de la Universidad Católica Boliviana. Las noticias, materias, docentes, horarios y precios son de ejemplo.</p>
+        <p>Hecho por Cesar Vera, Christian Mendoza, Ignacio Garcia y Manuel Delgadillo.</p>
+      </div>
+      <p><a href="https://lpz.ucb.edu.bo/" rel="noopener">Ir al sitio oficial de la UCB La Paz</a></p>
+    </footer>
+  </body>
+</html>

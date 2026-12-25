@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { PRODUCTOS } from '../datos/productos';
+---
+<Base titulo="Tienda" descripcion="Poleras, tazas, libretas y stickers de Pulpi. Tienda de demostración de un proyecto estudiantil: no se cobra ni se envía nada.">
+  <div class="mar corto"><div class="ancho"><h1>Tienda de Pulpi</h1><p>Para llevar un brazo de la carrera a todas partes.</p></div></div>
+  <div class="ancho tienda">
+    <ul class="productos">
+      {PRODUCTOS.map((p) => (
+        <li>
+          <svg viewBox="0 0 200 200" role="img" aria-label={`Dibujo de ${p.nombre.toLowerCase()}`} style={`background:${p.fondo}`}><path d={p.forma} fill="#fff" stroke="#073442" stroke-width="5" stroke-linejoin="round" fill-rule="evenodd" /><image href="/pulpi.webp" x={p.id === 'taza' ? 56 : 66} y={p.id === 'bolsa' ? 95 : 72} width="68" height="61" /></svg>
+          <h2>{p.nombre}</h2><p>{p.texto}</p><p class="precio">Bs {p.precio}</p>
+          <button type="button" class="boton" data-sumar={p.id} aria-label={`Agregar ${p.nombre} al carrito`}>Agregar</button>
+        </li>
+      ))}
+    </ul>
+    <aside aria-labelledby="t-carrito"><h2 id="t-carrito">Tu carrito</h2>
+      <p id="vacio">Todavía está vacío. Agrega algo y lo verás aquí.</p>
+      <ul id="lineas"></ul>
+      <p id="total" class="precio"></p>
+      <button type="button" class="boton" id="pedir" hidden>Hacer el pedido</button>
+      <p role="status" id="aviso"></p>
+    </aside>
+  </div>
+</Base>
+<script>
+  import { PRODUCTOS } from '../datos/productos';
+  const CLAVE = 'psp-carrito';
+  const $ = (id: string) => document.getElementById(id)!;
+  let carrito: Record<string, number> = {};
+  try {
+    const g = JSON.parse(localStorage.getItem(CLAVE) ?? '{}');
+    for (const p of PRODUCTOS) if (Number.isInteger(g?.[p.id]) && g[p.id] > 0) carrito[p.id] = Math.min(20, g[p.id]);
+  } catch { /* dato dañado: carrito vacío */ }
+
+  function cambiar(id: string, n: number) {
+    carrito[id] = Math.min(20, (carrito[id] ?? 0) + n);
+    if (carrito[id] <= 0) delete carrito[id];
+    $('aviso').textContent = '';
+    pintar();
+  }
+  function pintar() {
+    const lineas = PRODUCTOS.filter((p) => carrito[p.id]);
+    $('lineas').replaceChildren(...lineas.map((p) => {
+      const li = document.createElement('li');
+      const boton = (t: string, n: number, que: string) => Object.assign(document.createElement('button'), { type: 'button', textContent: t, ariaLabel: `${que} ${p.nombre}`, onclick: () => cambiar(p.id, n) });
+      li.append(Object.assign(document.createElement('span'), { textContent: p.nombre }), boton('−', -1, 'Quitar uno:'), Object.assign(document.createElement('b'), { textContent: String(carrito[p.id]) }), boton('+', 1, 'Agregar uno:'));
+      return li;
+    }));
+    $('vacio').hidden = lineas.length > 0;
+    $('pedir').hidden = lineas.length === 0;
+    $('total').textContent = lineas.length ? `Total: Bs ${lineas.reduce((s, p) => s + p.precio * carrito[p.id], 0)}` : '';
+    try { localStorage.setItem(CLAVE, JSON.stringify(carrito)); } catch { /* sin espacio: vale solo para esta visita */ }
+  }
+  document.querySelectorAll<HTMLElement>('[data-sumar]').forEach((b) => { b.onclick = () => cambiar(b.dataset.sumar!, 1); });
+  $('pedir').onclick = () => { carrito = {}; pintar(); $('aviso').textContent = 'Hasta aquí llega la demostración: no se cobró ni se envió nada. ¡Gracias por probarla!'; };
+  pintar();
+</script>

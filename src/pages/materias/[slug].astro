@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { DIAS, MATERIAS, nombreArea, slugDe, type Materia } from '../../datos/carrera';
+export const getStaticPaths = () => MATERIAS.map((m) => ({ params: { slug: m.slug }, props: { m } }));
+const { m } = Astro.props as { m: Materia };
+const abre = MATERIAS.filter((x) => x.requisito === m.nombre);
+---
+<Base titulo={m.nombre} descripcion={`${m.texto} Materia de Psicopedagogía, ${m.optativa ? 'optativa' : `semestre ${m.semestre}`}, ${m.creditos} créditos. Datos de ejemplo.`}>
+  <div class={`mar corto ${m.area}`}><div class="ancho"><h1>{m.nombre}</h1><p>{m.texto}</p></div></div>
+  <div class="ancho ficha">
+    <dl>
+      <div><dt>Área</dt><dd>{nombreArea(m.area)}</dd></div>
+      <div><dt>Semestre</dt><dd>{m.optativa ? 'Optativa, desde el quinto' : m.semestre}</dd></div>
+      <div><dt>Créditos</dt><dd>{m.creditos}</dd></div>
+      <div><dt>Requisito</dt><dd>{m.requisito ? <a href={`/materias/${slugDe(m.requisito)}`}>{m.requisito}</a> : 'Ninguno'}</dd></div>
+      {abre.length > 0 && <div><dt>Te abre</dt><dd>{abre.map((x, i) => <>{i > 0 && ', '}<a href={`/materias/${x.slug}`}>{x.nombre}</a></>)}</dd></div>}
+    </dl>
+    <section>
+      <h2>Horarios</h2>
+      <div class="tabla"><table>
+        <thead><tr><th scope="col">Paralelo</th><th scope="col">Clases</th><th scope="col">Docente</th><th scope="col">Aula</th></tr></thead>
+        <tbody>{m.paralelos.map((p) => <tr><th scope="row">{p.letra}</th><td>{p.clases.map((c) => <div>{DIAS[c.dia]}, {c.inicio} a {c.fin}</div>)}</td><td>{p.docente}</td><td>{p.aula}</td></tr>)}</tbody>
+      </table></div>
+      <div class="acciones"><a class="boton" href={`/horarios?materia=${m.slug}`}>Sumarla a mi horario</a><a class="boton borde" href="/carrera#malla">Ver la malla</a></div>
+    </section>
+  </div>
+</Base>

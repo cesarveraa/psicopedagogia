@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarjetaNoticia from '../../componentes/TarjetaNoticia.astro';
+import { NOTICIAS } from '../../datos/noticias';
+---
+<Base titulo="Noticias" descripcion="Talleres, ferias y proyectos de Psicopedagogía. Noticias de ejemplo de un proyecto estudiantil.">
+  <div class="mar corto"><div class="ancho"><h1>Noticias</h1><p>Talleres, ferias y proyectos de la carrera.</p></div></div>
+  <div class="ancho notas">{NOTICIAS.map((n) => <TarjetaNoticia noticia={n} />)}</div>
+</Base>

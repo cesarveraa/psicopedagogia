@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import { BLOQUES, DIAS, MATERIAS } from '../datos/carrera';
+const grupos = [...Array.from({ length: 8 }, (_, i) => ({ titulo: `Semestre ${i + 1}`, materias: MATERIAS.filter((m) => m.semestre === i + 1 && !m.optativa) })), { titulo: 'Optativas', materias: MATERIAS.filter((m) => m.optativa) }];
+---
+<Base titulo="Arma tu horario" descripcion="Elige tus materias, evita puentes, madrugones y sábados, y mira todas las combinaciones que no chocan. Armador de horarios de Psicopedagogía.">
+  <div class="mar corto no-imprimir"><div class="ancho"><h1>Arma tu horario</h1><p>Elige hasta siete materias y di qué no quieres. Lo demás lo hago yo.</p></div></div>
+  <div class="ancho armador">
+    <form class="no-imprimir" id="reglas">
+      <fieldset><legend>Condiciones</legend>
+        <label class="casilla"><input type="checkbox" name="sinPuentes" />Sin puentes</label>
+        <label class="casilla"><input type="checkbox" name="sinSabado" />Sin clases el sábado</label>
+        <div class="dos">
+          <label>Empezar desde<select name="desde">{BLOQUES.map(([i]) => <option>{i}</option>)}</select></label>
+          <label>Terminar hasta<select name="hasta">{BLOQUES.map(([, f], i) => <option selected={i === 5}>{f}</option>)}</select></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Materias <span id="cuenta"></span></legend>
+        {grupos.map((g, i) => (
+          <details open={i === 0}><summary>{g.titulo}</summary>
+            {g.materias.map((m) => <label class="casilla"><input type="checkbox" name="materia" value={m.slug} /><i class={m.area} />{m.nombre}</label>)}
+          </details>
+        ))}
+      </fieldset>
+      <button type="button" class="boton borde" id="limpiar">Empezar de nuevo</button>
+    </form>
+    <section aria-label="Tu horario">
+      <div class="dice no-imprimir"><img src="/pulpi.webp" alt="" width="120" height="108" /><p class="globo" role="status" id="globo">Marca tus materias y te muestro las combinaciones que no chocan.</p></div>
+      <div class="opciones no-imprimir" id="opciones" hidden>
+        <button type="button" class="boton borde" id="antes">Anterior</button><p id="cual"></p><button type="button" class="boton borde" id="despues">Siguiente</button>
+        <button type="button" class="boton" id="imprimir">Imprimir</button>
+      </div>
+      <div class="tabla"><table class="semana">
+        <caption class="oculto">Horario de la semana</caption>
+        <thead><tr><td></td>{DIAS.map((d) => <th scope="col">{d}</th>)}</tr></thead>
+        <tbody>{BLOQUES.map(([i, f]) => <tr><th scope="row">{i}<br />{f}</th>{DIAS.map((_, d) => <td data-celda={`${d}-${i}`} />)}</tr>)}</tbody>
+      </table></div>
+      <ul class="elegidas" id="elegidas"></ul>
+    </section>
+  </div>
+</Base>
+<script>
+  import { MATERIAS } from '../datos/carrera';
+  import { armar, explicar, type Opcion } from '../lib/horario';
+
+  const CLAVE = 'psp-horario', MAXIMO = 7;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('reglas');
+  const casillas = [...form.querySelectorAll<HTMLInputElement>('[name=materia]')];
+  let opciones: Opcion[] = [], actual = 0;
+
+  const elegidas = () => casillas.filter((c) => c.checked).map((c) => MATERIAS.find((m) => m.slug === c.value)!);
+  const reglas = () => {
+    const d = new FormData(form);
+    return { desde: String(d.get('desde')), hasta: String(d.get('hasta')), sinPuentes: d.has('sinPuentes'), sinSabado: d.has('sinSabado') };
+  };
+
+  function calcular(guardada = 0) {
+    const materias = elegidas(), r = reglas();
+    opciones = armar(materias, r);
+    actual = Math.min(guardada, Math.max(0, opciones.length - 1));
+    $('cuenta').textContent = `(${materias.length} de ${MAXIMO})`;
+    casillas.forEach((c) => { c.disabled = !c.checked && materias.length >= MAXIMO; });
+    const mejor = opciones[0];
+    $('globo').textContent = materias.length === 0 ? 'Marca tus materias y te muestro las combinaciones que no chocan.'
+      : !mejor ? explicar(materias, r)
+      : opciones.length === 1 ? 'Hay una sola manera, y aquí está.'
+      : `Encontré ${opciones.length} horarios. ${mejor.puentes === 0 ? 'El primero no tiene puentes.' : 'Puse primero el que tiene menos puentes.'}`;
+    pintar();
+  }
+
+  function pintar() {
+    document.querySelectorAll('[data-celda]').forEach((c) => c.replaceChildren());
+    const o = opciones[actual];
+    $('opciones').hidden = !o;
+    $('elegidas').replaceChildren();
+    if (o) {
+      const libre = `${Math.floor(o.puentes / 60)} h ${o.puentes % 60} min`;
+      $('cual').textContent = `Opción ${actual + 1} de ${opciones.length}: ${o.dias} días, ${o.puentes ? `${libre} de puentes` : 'sin puentes'}`;
+      for (const { materia: m, paralelo: p } of o.eleccion) {
+        for (const c of p.clases) {
+          const b = document.createElement('div');
+          b.className = `bloque ${m.area}`;
+          b.append(m.nombre, Object.assign(document.createElement('small'), { textContent: `${p.letra}, ${p.aula}` }));
+          document.querySelector(`[data-celda="${c.dia}-${c.inicio}"]`)!.append(b);
+        }
+        const li = document.createElement('li');
+        const enlace = Object.assign(document.createElement('a'), { href: `/materias/${m.slug}`, textContent: m.nombre });
+        li.append(enlace, ` Paralelo ${p.letra}, ${p.docente}`);
+        $('elegidas').append(li);
+      }
+    }
+    try { localStorage.setItem(CLAVE, JSON.stringify({ ...reglas(), materias: elegidas().map((m) => m.slug), actual })); } catch { /* sin espacio o en privado: no se guarda */ }
+  }
+
+  function mover(n: number) { actual = (actual + n + opciones.length) % opciones.length; pintar(); }
+  $('antes').onclick = () => mover(-1);
+  $('despues').onclick = () => mover(1);
+  $('imprimir').onclick = () => print();
+  $('limpiar').onclick = () => { form.reset(); calcular(); };
+  form.onsubmit = (e) => e.preventDefault();
+  form.onchange = () => calcular();
+
+  let guardado: { materias?: string[]; actual?: number; desde?: string; hasta?: string; sinPuentes?: boolean; sinSabado?: boolean } = {};
+  try { guardado = JSON.parse(localStorage.getItem(CLAVE) ?? '{}') ?? {}; } catch { /* dato dañado: se empieza de cero */ }
+  const pedida = new URLSearchParams(location.search).get('materia');
+  const previas = Array.isArray(guardado.materias) ? guardado.materias : [];
+  const marcar = pedida && !previas.includes(pedida) ? [...previas, pedida].slice(-MAXIMO) : previas;
+  casillas.forEach((c) => { c.checked = marcar.includes(c.value); if (c.checked) c.closest('details')!.open = true; });
+  for (const n of ['desde', 'hasta'] as const) { const s = form.elements.namedItem(n) as HTMLSelectElement; if ([...s.options].some((o) => o.value === guardado[n])) s.value = guardado[n]!; }
+  for (const n of ['sinPuentes', 'sinSabado'] as const) (form.elements.namedItem(n) as HTMLInputElement).checked = guardado[n] === true;
+  calcular(marcar === previas ? Number(guardado.actual) || 0 : 0);
+</script>

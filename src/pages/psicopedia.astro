@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { slugDe } from '../datos/carrera';
+import { TERMINOS } from '../datos/psicopedia';
+const datos = JSON.stringify({ '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: 'Psicopedia', hasDefinedTerm: TERMINOS.map((t) => ({ '@type': 'DefinedTerm', name: t.nombre, description: t.texto })) });
+---
+<Base titulo="Psicopedia" descripcion="Dislexia, discalculia, TDAH, metacognición y otras palabras de la Psicopedagogía, explicadas en dos líneas y con un consejo práctico.">
+  <script is:inline slot="cabeza" type="application/ld+json" set:html={datos} />
+  <div class="mar corto"><div class="ancho"><h1>Psicopedia</h1><p>Las palabras de la carrera, en dos líneas y con un consejo para usarlas.</p></div></div>
+  <div class="ancho">
+    <label class="buscar">Buscar una palabra<input type="search" id="buscar" placeholder="Por ejemplo, dislexia" /></label>
+    <p id="cuantas" role="status" class="oculto"></p>
+    <div class="terminos">{TERMINOS.map((t) => <article class={t.area} id={slugDe(t.nombre)}><h2>{t.nombre}</h2><p>{t.texto}</p><p class="consejo"><strong>Prueba esto:</strong> {t.ayuda}</p></article>)}</div>
+    <p id="nada" hidden>No tenemos esa palabra todavía. Prueba con otra o borra la búsqueda.</p>
+    <p class="nota-salud">Esto es información general. Si algo te preocupa, conversa con un profesional.</p>
+  </div>
+</Base>
+<script>
+  const plano = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const fichas = [...document.querySelectorAll<HTMLElement>('.terminos article')];
+  document.getElementById('buscar')!.addEventListener('input', (e) => {
+    const q = plano((e.target as HTMLInputElement).value.trim());
+    fichas.forEach((f) => { f.hidden = !plano(f.textContent!).includes(q); });
+    const n = fichas.filter((f) => !f.hidden).length;
+    document.getElementById('nada')!.hidden = n > 0;
+    document.getElementById('cuantas')!.textContent = n === 1 ? '1 palabra' : `${n} palabras`;
+  });
+</script>
