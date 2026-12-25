@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/gabarito/wght.css';
-import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/baloo-2/wght.css';
+import '@fontsource-variable/open-sans/wght.css';
 import '../estilos/base.css';
 
 interface Props { titulo: string; descripcion: string; claro?: boolean; imprime?: boolean }
@@ -20,7 +20,7 @@ const nombre = ruta === '/' ? titulo : `${titulo} | Psicopedagogía`;
     <link rel="canonical" href={canonica} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#0a4a5c" />
+    <meta name="theme-color" content="#4b8ef5" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_BO" />
     <meta property="og:site_name" content="Psicopedagogía, proyecto estudiantil" />
@@ -33,12 +33,12 @@ const nombre = ruta === '/' ? titulo : `${titulo} | Psicopedagogía`;
   </head>
   <body>
     <a class="saltar" href="#contenido">Ir al contenido</a>
-    <header class:list={['cabecera', { claro }]}>
+    <header class="borde-color"><div class="cabecera">
       <a class="marca" href="/"><img src="/escudo.webp" alt="Escudo de la Universidad Católica Boliviana San Pablo" width="42" height="56" /><span>Psicopedagogía</span></a>
       <nav aria-label="Principal">
         {enlaces.map(([a, t]) => <a href={a} aria-current={ruta.startsWith(a) ? 'page' : undefined}>{t}</a>)}
       </nav>
-    </header>
+    </div></header>
     <main id="contenido"><slot /></main>
     <footer class="pie">
       <img src="/pulpi.webp" alt="" width="110" height="99" loading="lazy" />
