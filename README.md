@@ -18,6 +18,27 @@ Página para una carrera de Psicopedagogía, con su malla, noticias, un dicciona
 | :---: | :---: | :---: |
 | ![Armador de horarios](docs/horarios.png) | ![Malla curricular](docs/carrera.png) | <img src="docs/celular.png" alt="En el celular" width="220"> |
 
+## El servidor
+
+La página nueva funciona sin servidor. La aplicación completa, con su backend y su panel, está en [`version-original/`](version-original/) y se puede correr en tu computadora.
+
+![Versión original](docs/version-original.png)
+
+```mermaid
+flowchart LR
+  P["Página y panel<br/>React"] -->|"API REST, JWT"| S["Servidor<br/>Express"]
+  S --> B[("MongoDB")]
+  S --> A["Imágenes y comprobantes"]
+  S --> C["Correos"]
+```
+
+| Parte | Qué resuelve |
+| --- | --- |
+| [Cuentas y permisos](version-original/middleware/authMiddleware.js) | Sesión con JWT y rutas solo para administradores |
+| [Noticias](version-original/controllers/postControllers.js) | Editor con formato, categorías y comentarios moderados |
+| [Horarios](version-original/controllers/scheduleController.js) | Materias, paralelos y horarios guardados en la cuenta |
+| [Pedidos](version-original/controllers/orderController.js) | Carrito, comprobante de pago y aprobación |
+
 ## Correrlo en tu computadora
 
 Con Node.js 22.12 o más nuevo:
@@ -53,8 +74,6 @@ version-original/  la aplicación de 2024, con servidor y panel
 ## Historia
 
 Nació en 2024 como proyecto final de Tecnología Web 1, para un cliente real: la dirección de Psicopedagogía de la UCB La Paz. Aquella versión usaba MongoDB, Express, React y Node, y tenía cuentas, panel de administración, editor de noticias y tienda. Está en [`version-original/`](version-original/) y todavía se puede correr.
-
-![Versión original](docs/version-original.png)
 
 Esta versión conserva a Pulpi, el armador de horarios, la Psicopedia y la tienda. Se agregó un diseño nuevo, las condiciones del horario con sus explicaciones y páginas listas para buscadores.
 
