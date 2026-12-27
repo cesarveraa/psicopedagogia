@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Cuenta from '../partes/Cuenta';
+---
+<Base titulo="Mi cuenta" descripcion="Tus citas, tus pedidos y tus datos." privada>
+  <div class="mar corto"><div class="ancho"><h1>Mi cuenta</h1></div></div>
+  <Cuenta client:only="preact" />
+</Base>

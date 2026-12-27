@@ -1,5 +1,9 @@
-name: Pruebas
-on: [push, pull_request]
+name: Probar y publicar
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -8,7 +12,53 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 24, cache: npm }
+        with:
+          node-version: 24
+          cache: npm
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Pedir y atender una cita en el navegador
+        run: npm run test:navegador
+
+  demostracion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:demo
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+      - name: El mismo recorrido, sin servidor
+        run: npm run test:navegador demo
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-demo
+
+  imagen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: La imagen de Docker arranca
+        run: |
+          docker compose up -d --build --wait
+          curl -sf http://127.0.0.1:4321/citas > /dev/null
+
+  publicar:
+    if: github.ref_name == github.event.repository.default_branch && github.event_name != 'pull_request'
+    needs: [probar, demostracion, imagen]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    steps:
+      - id: pagina
+        uses: actions/deploy-pages@v4

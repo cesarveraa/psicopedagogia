@@ -25,9 +25,9 @@ img, svg { max-width: 100%; height: auto; display: block; }
 .oculto, .saltar:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .saltar:focus { position: absolute; z-index: 9; background: #fff; padding: 1rem; }
 .ancho, .portada, .cabecera { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 3rem); }
-main > .ancho { padding-block: clamp(2.2rem, 5vw, 4.2rem); display: grid; gap: 1.4rem; justify-items: start; }
-main > .ancho + .ancho { padding-top: 0; }
-main > .ancho > * { max-width: 100%; }
+:is(main, astro-island) > .ancho { padding-block: clamp(2.2rem, 5vw, 4.2rem); display: grid; gap: 1.4rem; justify-items: start; }
+:is(main, astro-island) > .ancho + .ancho, .ancho + astro-island > .ancho, astro-island + .ancho { padding-top: 0; }
+:is(main, astro-island) > .ancho > * { max-width: 100%; }
 
 .borde-color { background: var(--degradado); }
 .cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 2rem; padding-block: .6rem; color: #062a35; }
@@ -67,7 +67,7 @@ nav a[aria-current] { background: #fff; }
 .area h3 { font-size: 2rem; } .area .lema { font-weight: 700; line-height: 1.4; } .area p { font-size: .97rem; line-height: 1.55; } a.area { transition: scale .2s; } a.area:hover { scale: 1.03; }
 
 .ancho.franja { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-.franja > div:first-child { display: grid; gap: 1.2rem; justify-items: start; }
+.franja > div:not([aria-hidden]) { display: grid; gap: 1.2rem; justify-items: start; }
 .mini { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; } .mini span { height: 4rem; border-radius: 1.1rem; background: var(--acuarela), var(--area, #dcecef); }
 
 .notas { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.8rem; width: 100%; }
@@ -85,13 +85,13 @@ nav a[aria-current] { background: #fff; }
 .docentes { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.2rem; width: 100%; } .docentes li { display: flex; gap: .9rem; align-items: center; }
 .docentes span { flex: none; width: 3.6rem; height: 3.6rem; border-radius: 52% 48% 44% 56%; background: var(--acuarela), var(--area); display: grid; place-items: center; font: 750 1.2rem var(--titulos); }
 
-main > .ficha { grid-template-columns: 20rem minmax(0, 1fr); gap: 3rem; align-items: start; }
+:is(main, astro-island) > .ficha { grid-template-columns: 20rem minmax(0, 1fr); gap: 3rem; align-items: start; }
 .ficha dl { display: grid; width: 100%; } .ficha dl div { padding: .7rem 0; border-bottom: 1px solid #cfe3e8; } .ficha dt { font-weight: 700; }
 .ficha section { display: grid; gap: 1.2rem; width: 100%; }
 .tabla { overflow-x: auto; width: 100%; } table { border-collapse: collapse; width: 100%; } .tabla th, .tabla td { text-align: left; padding: .7rem .6rem; border-bottom: 1px solid #cfe3e8; vertical-align: top; }
 
-main > .armador > *, .tabla:not(.armador *) { background: #fff; border-radius: 1.8rem; }
-main > .armador { grid-template-columns: 19rem minmax(0, 1fr); gap: 2rem; align-items: start; justify-items: stretch; }
+:is(main, astro-island) > .armador > *, .tabla:not(.armador *) { background: #fff; border-radius: 1.8rem; }
+:is(main, astro-island) > .armador { grid-template-columns: 19rem minmax(0, 1fr); gap: 2rem; align-items: start; justify-items: stretch; }
 .armador form { display: grid; gap: 1.6rem; } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { font: 700 1.3rem var(--titulos); padding: 0; margin-bottom: .5rem; }
 .casilla { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; line-height: 1.3; cursor: pointer; } .casilla input { width: 1.35rem; height: 1.35rem; flex: none; accent-color: var(--azul); } .casilla:has(:disabled) { opacity: .55; }
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .dos label { font-weight: 600; }
@@ -106,9 +106,9 @@ details { border-bottom: 1px solid #cfe3e8; } summary { padding: .7rem 0; font-w
 .elegidas { display: grid; gap: .3rem; } .elegidas a { font-weight: 650; }
 
 .buscar { font-weight: 650; width: min(26rem, 100%); display: grid; gap: .3rem; }
-.terminos { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1.2rem; width: 100%; } .terminos article { background: var(--acuarela), var(--area); border-radius: 1.8rem; padding: 1.4rem; display: grid; gap: .7rem; align-content: start; }
+.terminos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 1.2rem; width: 100%; } .terminos article { background: var(--acuarela), var(--area); border-radius: 1.8rem; padding: 1.4rem; display: grid; gap: .7rem; align-content: start; }
 
-main > .tienda { grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; align-items: start; justify-items: stretch; }
+:is(main, astro-island) > .tienda { grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; align-items: start; justify-items: stretch; }
 .productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 2rem 1.5rem; } .productos li { display: grid; gap: .3rem; justify-items: start; align-content: start; } .productos svg { border-radius: 1.6rem; width: 100%; margin-bottom: .5rem; } .productos h2 { font-size: 1.25rem; }
 .precio { font: 700 1.3rem var(--titulos); }
 .tienda aside { background: var(--espuma); border-radius: 1.6rem; padding: 1.4rem; display: grid; gap: .9rem; position: sticky; top: 1rem; } .tienda aside li { display: flex; align-items: center; gap: .5rem; padding: .3rem 0; } .tienda aside span { flex: 1; line-height: 1.2; } .tienda aside b { min-width: 1.4rem; text-align: center; }
@@ -117,7 +117,7 @@ main > .tienda { grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; align
 .pie { background: var(--degradado); color: #062a35; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding: 2rem clamp(1.1rem, 4vw, 3rem); margin-top: 2rem; } .pie > div { flex: 1 1 22rem; display: grid; gap: .5rem; max-width: 72ch; }
 
 @media (max-width: 62rem) {
-  main > .ficha, main > .armador, main > .tienda { grid-template-columns: minmax(0, 1fr); }
+  :is(main, astro-island) > .ficha, :is(main, astro-island) > .armador, :is(main, astro-island) > .tienda { grid-template-columns: minmax(0, 1fr); }
   .areas { grid-template-columns: 1fr 1fr; }
   .malla { grid-template-columns: 1fr 1fr; } .tienda aside { position: static; }
 }
@@ -128,6 +128,6 @@ main > .tienda { grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; align
 }
 @media print {
   body { background: #fff; }
-  .no-imprimir, .cabecera nav, .pie, .saltar { display: none !important; } main > .armador { display: block; padding: 0; } .semana { min-width: 0; }
+  .no-imprimir, .cabecera nav, .pie, .saltar { display: none !important; } :is(main, astro-island) > .armador { display: block; padding: 0; } .semana { min-width: 0; }
   .bloque { print-color-adjust: exact; -webkit-print-color-adjust: exact; } @page { size: landscape; margin: 1cm; }
 }

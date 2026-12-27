@@ -1,86 +1,128 @@
 # Psicopedagogía
 
-Página para una carrera de Psicopedagogía, con su malla, noticias, un diccionario corto y un armador de horarios atendido por **Pulpi**, el pulpo de la carrera.
+Página de una carrera de Psicopedagogía donde se puede pedir una cita con el gabinete, armar el horario del semestre y leer las noticias. Detrás hay un servidor y un panel para atender las citas y cambiar los contenidos. La acompaña **Pulpi**, el pulpo de la carrera.
+
+**[Abrir la demostración](https://cesarveraa.github.io/psicopedagogia/)**: funciona entera en tu navegador, con cuentas inventadas para entrar como estudiante, como quien atiende o como administración.
 
 ![Página de inicio](docs/inicio.png)
 
-> Proyecto estudiantil. No es la página oficial de la Universidad Católica Boliviana. Las noticias, materias, docentes, horarios y precios son de ejemplo.
+> Proyecto estudiantil. No es la página oficial de la Universidad Católica Boliviana. Las noticias, materias, docentes, horarios, precios y citas son de ejemplo.
 
 ## Qué se puede hacer
 
-- **Armar el horario.** Eliges hasta siete materias y dices qué no quieres: puentes, sábados, entrar temprano o salir tarde. La página prueba todas las combinaciones, muestra primero las que tienen menos puentes y permite imprimirlas.
-- **Saber por qué no sale.** Si dos materias chocan siempre, dice cuáles. Si el problema es una condición, dice cuál aflojar.
-- **Recorrer la malla** por semestre y por área, con una página para cada materia.
-- **Leer noticias** y buscar en la **Psicopedia**, un diccionario de términos con consejos prácticos.
-- **Probar la tienda** de Pulpi. El carrito funciona, pero no se cobra ni se envía nada.
+- **Pedir una cita.** Eliges con quién, el día y la hora entre las que están libres de verdad. Desde tu cuenta la cambias o la cancelas hasta dos horas antes.
+- **Armar el horario.** Eliges hasta siete materias y dices qué no quieres: puentes, sábados, entrar temprano o salir tarde. La página prueba todas las combinaciones, y si ninguna sirve, dice qué choca. Se imprime o se guarda en tu cuenta.
+- **Recorrer la malla**, los docentes y los cursos de posgrado, con una página para cada materia.
+- **Leer noticias**, comentarlas, y buscar en la **Psicopedia**, un diccionario corto con consejos prácticos.
+- **Pedir algo de la tienda** de Pulpi con una foto del comprobante. No se cobra nada.
 
-| Armador de horarios | La carrera | En el celular |
-| :---: | :---: | :---: |
-| ![Armador de horarios](docs/horarios.png) | ![Malla curricular](docs/carrera.png) | <img src="docs/celular.png" alt="En el celular" width="220"> |
+| Pedir una cita | Armar el horario |
+| :---: | :---: |
+| ![Elegir con quién, el día y la hora](docs/citas.png) | ![Armador de horarios](docs/horarios.png) |
 
-## El servidor
+## El panel
 
-La página nueva funciona sin servidor. La aplicación completa, con su backend y su panel, está en [`version-original/`](version-original/) y se puede correr en tu computadora.
+| Quien atiende | La administración |
+| :---: | :---: |
+| ![Agenda de citas](docs/agenda.png) | ![Resumen del panel](docs/panel.png) |
 
-![Versión original](docs/version-original.png)
+| | Estudiante | Atiende citas | Administración |
+| --- | :---: | :---: | :---: |
+| Pedir, cambiar y cancelar sus citas | Sí | Sí | Sí |
+| Confirmar citas y anotar si la persona vino | | Las suyas | Todas |
+| Leer el motivo y lo que contó la persona | Lo suyo | De sus citas | No |
+| Escribir apuntes de una cita | | Solo los lee quien los escribe | No |
+| Horas de atención y días libres | | Las suyas | Todas |
+| Noticias, materias, docentes, cursos, Psicopedia, productos y frases | | | Sí |
+| Revisar comentarios y pedidos, dar permisos a cuentas | | | Sí |
 
-```mermaid
-flowchart LR
-  P["Página y panel<br/>React"] -->|"API REST, JWT"| S["Servidor<br/>Express"]
-  S --> B[("MongoDB")]
-  S --> A["Imágenes y comprobantes"]
-  S --> C["Correos"]
-```
-
-| Parte | Qué resuelve |
-| --- | --- |
-| [Cuentas y permisos](version-original/middleware/authMiddleware.js) | Sesión con JWT y rutas solo para administradores |
-| [Noticias](version-original/controllers/postControllers.js) | Editor con formato, categorías y comentarios moderados |
-| [Horarios](version-original/controllers/scheduleController.js) | Materias, paralelos y horarios guardados en la cuenta |
-| [Pedidos](version-original/controllers/orderController.js) | Carrito, comprobante de pago y aprobación |
+<p align="center"><img src="docs/celular.png" alt="La página en el celular" width="260"> <img src="docs/celular-agenda.png" alt="La agenda en el celular" width="260"></p>
 
 ## Correrlo en tu computadora
 
-Con Node.js 22.12 o más nuevo:
+Con Docker, la página, el servidor y la base de datos:
 
 ```bash
 git clone https://github.com/cesarveraa/psicopedagogia.git
 cd psicopedagogia
-npm install
-npm run dev
+docker compose up --build
 ```
 
-`npm test` corre las pruebas del armador y de los datos. `npm run build` revisa los tipos y deja la página lista en `dist/`.
+Abre <http://localhost:4321>. También sirve con Node.js 24 o más nuevo: `npm install` y `npm run dev`.
 
-Está hecho con [Astro](https://astro.build) y TypeScript. Cada página se genera completa al compilar, con su título, descripción, dirección canónica y mapa del sitio, para que los buscadores la lean sin ejecutar nada.
+Las dos formas crean estas cuentas de ejemplo, todas con la contraseña `pulpi-2024`:
 
-## Publicarlo
+| Correo | Entra como |
+| --- | --- |
+| `ana@example.com` | Estudiante |
+| `teresa@example.com` | Atiende citas |
+| `admin@example.com` | Administración |
 
-En Vercel se importa el repositorio y no hace falta configurar nada: la dirección sale del propio proyecto. Con un dominio propio, se define `SITE_URL` (por ejemplo, `https://midominio.com`).
+### Para usarlo de verdad
 
-## Estructura
+Se copia esto a un archivo `.env` junto a `docker-compose.yml`, antes del primer arranque:
+
+```ini
+EJEMPLOS=0
+ADMIN_CORREO=tu-correo
+ADMIN_CLAVE=una-contraseña-larga
+# Detrás de un dominio con HTTPS
+HTTPS=1
+INTERMEDIOS=1
+```
+
+Desde «Cuentas» se le da a cada profesional el permiso «Atiende citas», y desde «Horas de atención», su horario. Los datos quedan en el volumen `datos`: ese es el que hay que respaldar. Los contenidos de ejemplo se cambian o se borran desde el panel.
+
+## Cómo está hecho
+
+```mermaid
+flowchart LR
+  P["Páginas y panel<br/>Astro y Preact"] --> A["API<br/>src/nucleo"]
+  A -->|"en el servidor"| N[("SQLite<br/>de Node.js")]
+  A -->|"en la demostración"| W[("SQLite<br/>en el navegador")]
+```
+
+- **Una sola API.** Las reglas están en [`src/nucleo/`](src/nucleo/) y no saben dónde corren. El servidor y la demostración usan el mismo código, con la base en un archivo o dentro del navegador.
+- **Una hora, una persona.** La base de datos impide que dos personas se queden con la misma hora, aunque la pidan a la vez.
+- **Páginas listas para buscadores.** Llegan completas desde el servidor, con su título, descripción y mapa del sitio.
+- **Cuentas.** Las contraseñas se guardan con scrypt y la sesión va en una cookie que el código de la página no puede leer.
 
 ```text
 src/
-  datos/         carrera, noticias, psicopedia y productos
-  lib/           armador de horarios y sus pruebas
-  pages/         una por dirección
-  layouts/       cabecera, pie y datos para buscadores
-  componentes/   lista de materias y tarjeta de noticia
-  estilos/       base.css
-version-original/  la aplicación de 2024, con servidor y panel
+  nucleo/      la API, las reglas de las citas, los contenidos y las tablas
+  servidor/    la API en Node.js y las cuentas de ejemplo
+  partes/      citas, horario, tienda, cuenta y panel
+  pages/       una por dirección
+  datos/       contenidos con los que empieza la base
+  lib/         armador de horarios y la API dentro del navegador
+pruebas/           reglas, armador y un recorrido en Chrome
+version-original/  la aplicación de 2024
 ```
+
+## Pruebas
+
+```bash
+npm test                                          # reglas y armador
+npm run build && npm run test:navegador           # recorrido con el servidor
+npm run build:demo && npm run test:navegador demo # el mismo, sin servidor
+```
+
+El recorrido crea una cuenta, pide una cita, la confirma desde el panel, publica una noticia, revisa un comentario y aprueba un pedido. También comprueba que nada se salga de la pantalla a 1280, 390 y 320 px. Necesita Google Chrome.
 
 ## Historia
 
 Nació en 2024 como proyecto final de Tecnología Web 1, para un cliente real: la dirección de Psicopedagogía de la UCB La Paz. Aquella versión usaba MongoDB, Express, React y Node, y tenía cuentas, panel de administración, editor de noticias y tienda. Está en [`version-original/`](version-original/) y todavía se puede correr.
 
-Esta versión conserva a Pulpi, el armador de horarios, la Psicopedia y la tienda. Se agregó un diseño nuevo, las condiciones del horario con sus explicaciones y páginas listas para buscadores.
+![Versión original](docs/version-original.png)
+
+Esta versión conserva a Pulpi, el armador de horarios, la Psicopedia, la tienda y el panel. Se agregaron las citas con su agenda, el permiso para quien atiende, las explicaciones del armador y la demostración sin servidor.
 
 ## Límites
 
-- No hay servidor, cuentas ni pagos. El horario y el carrito quedan guardados en tu navegador.
+- No manda correos: las confirmaciones se ven en la cuenta, y una contraseña olvidada la cambia la administración.
+- Todavía no la usó un gabinete con personas reales.
 - Las materias y los horarios no salen del plan de estudios oficial.
+- Está pensada para un solo servidor, con la base en un archivo.
 - Se probó en Chrome, en tamaño de escritorio y de celular.
 
 ## Equipo

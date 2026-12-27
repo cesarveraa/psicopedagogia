@@ -1,7 +1,0 @@
----
-import type { Materia } from '../datos/carrera';
-interface Props { materias: Materia[] }
----
-<ul class="materias">
-  {Astro.props.materias.map((m) => <li><a class={`materia ${m.area}`} href={`/materias/${m.slug}`}>{m.nombre}<small>{m.creditos} créditos</small></a></li>)}
-</ul>

@@ -1,15 +1,14 @@
 ---
+import { NOTICIAS } from '../../datos/noticias';
 import Base from '../../layouts/Base.astro';
-import TarjetaNoticia from '../../componentes/TarjetaNoticia.astro';
-import { NOTICIAS, fechaLarga, type Noticia } from '../../datos/noticias';
-export const getStaticPaths = () => NOTICIAS.map((n) => ({ params: { slug: n.slug }, props: { n } }));
-const { n } = Astro.props as { n: Noticia };
+import type { Noticia, NoticiaEntera } from '../../nucleo/api';
+import { UltimasNoticias, UnaNoticia } from '../../partes/Noticias';
+import { traer } from '../../servidor/psico';
+export const getStaticPaths = () => NOTICIAS.map((n) => ({ params: { slug: n.slug } }));
+const n = await traer<NoticiaEntera>(`/noticias/${Astro.params.slug}`), otras = (await traer<Noticia[]>('/noticias'))!;
+if (!n) return new Response(null, { status: 404 });
 ---
-<Base titulo={n.titulo} descripcion={`${n.resumen} Noticia de ejemplo de un proyecto estudiantil.`}>
-  <article>
-    <div class={`mar corto ${n.area}`}><div class="ancho"><h1>{n.titulo}</h1><p><time datetime={n.fecha}>{fechaLarga(n.fecha)}</time></p></div></div>
-    <div class="ancho lectura"><p class="entrada">{n.resumen}</p>{n.parrafos.map((p) => <p>{p}</p>)}
-      {n.slug === 'como-armar-tu-semestre' && <a class="boton" href="/horarios">Armar mi horario</a>}</div>
-  </article>
-  <section class="ancho"><h2 class="grande">Más noticias</h2><div class="notas">{NOTICIAS.filter((x) => x !== n).slice(0, 3).map((x) => <TarjetaNoticia noticia={x} nivel="h3" />)}</div></section>
+<Base titulo={n.titulo} descripcion={n.resumen}>
+  <UnaNoticia inicial={n} client:load />
+  <section class="ancho"><h2 class="grande">Más noticias</h2>{__DEMO__ ? <UltimasNoticias inicial={otras} sin={n.slug} client:load /> : <UltimasNoticias inicial={otras} sin={n.slug} />}</section>
 </Base>

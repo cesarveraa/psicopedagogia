@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { MATERIAS, type Clase, type Materia } from '../datos/carrera';
-import { LIBRE, armar, explicar, minutosPuente } from './horario';
+import { MATERIAS, type Clase, type Materia } from '../src/datos/carrera';
+import { LIBRE, armar, explicar, minutosPuente } from '../src/lib/horario';
 
 const clase = (dia: number, inicio: string, fin: string): Clase => ({ dia, inicio, fin });
 const materia = (nombre: string, ...paralelos: Clase[][]): Materia => ({

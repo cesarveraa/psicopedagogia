@@ -1,21 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
-import TarjetaNoticia from '../componentes/TarjetaNoticia.astro';
 import { AREAS } from '../datos/carrera';
-import { NOTICIAS } from '../datos/noticias';
+import { ir } from '../lib/pedir';
+import type { Noticia } from '../nucleo/api';
+import { Globo } from '../partes/Carrera';
+import { UltimasNoticias } from '../partes/Noticias';
+import { traer } from '../servidor/psico';
+const noticias = (await traer<Noticia[]>('/noticias'))!, frases = (await traer<string[]>('/frases'))!;
 ---
-<Base titulo="Psicopedagogía: aprender también se aprende" descripcion="Qué es la Psicopedagogía, sus cuatro áreas, las materias y un armador de horarios. Proyecto estudiantil hecho en la UCB La Paz.">
+<Base titulo="Psicopedagogía: aprender también se aprende" descripcion="Qué es la Psicopedagogía, sus cuatro áreas, las materias y un armador de horarios y citas para conversar. Proyecto estudiantil hecho en la UCB La Paz.">
   <section class="mar">
     <div class="portada">
       <div>
         <h1>Aprender también se aprende</h1>
         <p>La Psicopedagogía estudia cómo aprendemos y ayuda cuando cuesta. En el aula, en la consulta, en el barrio y en el trabajo.</p>
-        <div class="acciones"><a class="boton" href="/carrera">Conoce la carrera</a><a class="boton claro" href="/horarios">Arma tu horario</a></div>
+        <div class="acciones"><a class="boton" href={ir('/carrera')}>Conoce la carrera</a><a class="boton claro" href={ir('/citas')}>Pide una cita</a></div>
       </div>
-      <div class="pulpi">
-        <p class="globo" role="status" id="globo">¡Hola! Soy Pulpi. Tengo ocho brazos y todos toman apuntes.</p>
-        <button type="button" id="pulpi" aria-label="Que Pulpi diga otra cosa"><img src="/pulpi.webp" alt="Pulpi, el pulpo de la carrera" width="860" height="775" fetchpriority="high" /></button>
-      </div>
+      <Globo inicial={frases} client:load />
     </div>
   </section>
 
@@ -23,7 +24,7 @@ import { NOTICIAS } from '../datos/noticias';
     <h2 id="areas" class="grande">Una carrera, cuatro lugares donde trabajar</h2>
     <div class="areas">
       {Object.entries(AREAS).map(([id, a]) => (
-        <a class={`area ${id}`} href={`/carrera#${id}`}><h3>{a.nombre}</h3><p class="lema">{a.lema}</p><p>{a.texto}</p></a>
+        <a class={`area ${id}`} href={ir(`/carrera#${id}`)}><h3>{a.nombre}</h3><p class="lema">{a.lema}</p><p>{a.texto}</p></a>
       ))}
     </div>
   </section>
@@ -32,32 +33,25 @@ import { NOTICIAS } from '../datos/noticias';
     <div>
       <h2 class="grande">¿Siete materias y solo dos brazos?</h2>
       <p>Elige tus materias y di qué no quieres: madrugar, puentes, sábados. Pulpi prueba todas las combinaciones y te muestra las que sirven.</p>
-      <a class="boton" href="/horarios">Armar mi horario</a>
+      <a class="boton" href={ir('/horarios')}>Armar mi horario</a>
     </div>
     <div class="mini" aria-hidden="true">
       {['clinica', 'base', '', 'educativa', '', 'social', 'clinica', 'laboral', 'educativa', 'base', '', '', 'laboral', '', 'social'].map((a) => <span class={a} />)}
     </div>
   </section>
 
+  <section class="ancho franja" aria-labelledby="gabinete">
+    <div class="turno-dibujo" aria-hidden="true"><span class="clinica">09:00</span><span class="laboral">09:45</span><span class="nadie">10:30</span><span class="social">11:15</span><span class="nadie">15:00</span><span class="educativa">15:45</span></div>
+    <div>
+      <h2 id="gabinete" class="grande">Si algo te cuesta, conversemos</h2>
+      <p>Estudiar, leer, elegir carrera, organizar la semana. Eliges con quién y a qué hora, y tienes cuarenta y cinco minutos para ti.</p>
+      <a class="boton" href={ir('/citas')}>Pedir una cita</a>
+    </div>
+  </section>
+
   <section class="ancho" aria-labelledby="noticias">
     <h2 id="noticias" class="grande">Lo que está pasando</h2>
-    <div class="notas">{NOTICIAS.slice(0, 3).map((n) => <TarjetaNoticia noticia={n} nivel="h3" />)}</div>
-    <a class="enlace" href="/noticias">Ver todas las noticias</a>
+    {__DEMO__ ? <UltimasNoticias inicial={noticias} client:load /> : <UltimasNoticias inicial={noticias} />}
+    <a class="enlace" href={ir('/noticias')}>Ver todas las noticias</a>
   </section>
 </Base>
-<script>
-  const frases = [
-    '¿Sabías que explicar algo a otra persona te ayuda a entenderlo mejor?',
-    'Equivocarse a tiempo también es estudiar.',
-    'Repasar un poco cada día rinde más que toda una noche antes del examen.',
-    '¿Te cuesta leer un texto largo? Pruébalo por partes y cuéntate cada una.',
-    'Si me das tus materias, te armo la semana.',
-    'Descansar también es parte de aprender. Palabra de pulpo.',
-  ];
-  let i = 0;
-  const pulpi = document.getElementById('pulpi')!;
-  pulpi.addEventListener('click', () => {
-    document.getElementById('globo')!.textContent = frases[i++ % frases.length];
-    pulpi.firstElementChild!.animate([{ rotate: '0deg' }, { rotate: '-7deg' }, { rotate: '6deg' }, { rotate: '0deg' }], matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450);
-  });
-</script>

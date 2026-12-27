@@ -1,24 +1,35 @@
 {
   "name": "psicopedagogia",
   "private": true,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "type": "module",
-  "description": "Página de la carrera de Psicopedagogía, proyecto estudiantil",
+  "description": "Página, citas y panel de la carrera de Psicopedagogía, proyecto estudiantil",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "EJEMPLOS=1 astro dev",
+    "demo": "MODO=demo astro dev",
     "build": "astro check && astro build",
-    "preview": "astro preview",
-    "test": "vitest run"
+    "build:demo": "MODO=demo astro build --outDir dist-demo",
+    "start": "node dist/server/entry.mjs",
+    "test": "vitest run",
+    "test:navegador": "node pruebas/navegador.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/node": "^11.2.2",
+    "@astrojs/preact": "^6.1.7",
     "@fontsource-variable/baloo-2": "^6.0.0",
     "@fontsource-variable/open-sans": "^6.0.0",
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "preact": "^11.3.0",
+    "sql.js": "^1.17.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "playwright-core": "^1.66.1",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

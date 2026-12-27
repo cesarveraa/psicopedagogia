@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import { ir } from '../lib/pedir';
 ---
 <Base titulo="Página no encontrada" descripcion="Esta página no existe.">
   <meta slot="cabeza" name="robots" content="noindex" />
-  <div class="mar corto"><div class="ancho"><h1>Aquí no hay nada</h1><p>Busqué con los ocho brazos. Puede que la dirección esté mal escrita.</p><a class="boton" href="/">Volver al inicio</a></div></div>
+  <div class="mar corto"><div class="ancho"><h1>Aquí no hay nada</h1><p>Busqué con los ocho brazos. Puede que la dirección esté mal escrita.</p><a class="boton" href={ir('/')}>Volver al inicio</a></div></div>
 </Base>

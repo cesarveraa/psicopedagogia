@@ -1,0 +1,21 @@
+# La página, las citas y el panel, con la base de datos en un volumen.
+services:
+  psicopedagogia:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PUERTO_LOCAL:-4321}:4321"
+    environment:
+      # Con 1 crea cuentas y citas de ejemplo, con una contraseña que está en el README. Para uso real, 0.
+      EJEMPLOS: ${EJEMPLOS:-1}
+      # La primera cuenta de administración. Se crea solo si todavía no hay ninguna.
+      ADMIN_CORREO: ${ADMIN_CORREO:-}
+      ADMIN_CLAVE: ${ADMIN_CLAVE:-}
+      # Detrás de un dominio con HTTPS: HTTPS=1 e INTERMEDIOS=1.
+      HTTPS: ${HTTPS:-0}
+      INTERMEDIOS: ${INTERMEDIOS:-0}
+    volumes:
+      - datos:/datos
+
+volumes:
+  datos:

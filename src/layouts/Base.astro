@@ -2,13 +2,17 @@
 import '@fontsource-variable/baloo-2/wght.css';
 import '@fontsource-variable/open-sans/wght.css';
 import '../estilos/base.css';
+import '../estilos/panel.css';
+import { ir } from '../lib/pedir';
+import { enSitio, sitio } from '../servidor/sitio';
 
-interface Props { titulo: string; descripcion: string; claro?: boolean; imprime?: boolean }
-const { titulo, descripcion, claro = false } = Astro.props;
+interface Props { titulo: string; descripcion: string; privada?: boolean; sinMenu?: boolean }
+const { titulo, descripcion, privada = false, sinMenu = false } = Astro.props;
 const ruta = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
-const canonica = new URL(ruta, Astro.site).href.replace(/(?<=\w)\/$/, '');
-const enlaces = [['/carrera', 'La carrera'], ['/horarios', 'Arma tu horario'], ['/noticias', 'Noticias'], ['/psicopedia', 'Psicopedia'], ['/tienda', 'Tienda']];
-const nombre = ruta === '/' ? titulo : `${titulo} | Psicopedagogía`;
+const activo = (a: string) => (`${ruta}/`.startsWith(`${ir(a).replace(/\/$/, '')}/`) ? 'page' : undefined);
+const canonica = new URL(ruta, sitio(Astro)).href.replace(/(?<=\w)\/$/, '');
+const enlaces = [['/carrera', 'La carrera'], ['/horarios', 'Arma tu horario'], ['/citas', 'Citas'], ['/noticias', 'Noticias'], ['/psicopedia', 'Psicopedia'], ['/tienda', 'Tienda']];
+const nombre = ruta === ir('/') || ruta === ir('') ? titulo : `${titulo} | Psicopedagogía`;
 ---
 <!doctype html>
 <html lang="es-BO">
@@ -18,8 +22,9 @@ const nombre = ruta === '/' ? titulo : `${titulo} | Psicopedagogía`;
     <title>{nombre}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/png" href={ir('/favicon.png')} />
+    {privada && <meta name="robots" content="noindex" />}
+    <link rel="sitemap" href={ir('/sitemap.xml')} />
     <meta name="theme-color" content="#4b8ef5" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_BO" />
@@ -27,26 +32,38 @@ const nombre = ruta === '/' ? titulo : `${titulo} | Psicopedagogía`;
     <meta property="og:title" content={nombre} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonica} />
-    <meta property="og:image" content={new URL('/compartir.png', Astro.site)} />
+    <meta property="og:image" content={enSitio(Astro, '/compartir.png')} />
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="cabeza" />
   </head>
   <body>
     <a class="saltar" href="#contenido">Ir al contenido</a>
     <header class="borde-color"><div class="cabecera">
-      <a class="marca" href="/"><img src="/escudo.webp" alt="Escudo de la Universidad Católica Boliviana San Pablo" width="42" height="56" /><span>Psicopedagogía</span></a>
+      <a class="marca" href={ir('/')}><img src={ir('/escudo.webp')} alt="Escudo de la Universidad Católica Boliviana San Pablo" width="42" height="56" /><span>Psicopedagogía</span></a>
       <nav aria-label="Principal">
-        {enlaces.map(([a, t]) => <a href={a} aria-current={ruta.startsWith(a) ? 'page' : undefined}>{t}</a>)}
+        {enlaces.map(([a, t]) => <a href={ir(a)} aria-current={activo(a)}>{t}</a>)}
+        <a class="yo" id="yo" href={ir('/cuenta')} aria-current={activo('/cuenta')}>Entrar</a>
       </nav>
     </div></header>
     <main id="contenido"><slot /></main>
-    <footer class="pie">
-      <img src="/pulpi.webp" alt="" width="110" height="99" loading="lazy" />
+    {!sinMenu && <footer class="pie">
+      <img src={ir('/pulpi.webp')} alt="" width="110" height="99" loading="lazy" />
       <div>
         <p><strong>Proyecto estudiantil.</strong> No es la página oficial de la Universidad Católica Boliviana. Las noticias, materias, docentes, horarios y precios son de ejemplo.</p>
         <p>Hecho por Cesar Vera, Christian Mendoza, Ignacio Garcia y Manuel Delgadillo.</p>
       </div>
       <p><a href="https://lpz.ucb.edu.bo/" rel="noopener">Ir al sitio oficial de la UCB La Paz</a></p>
-    </footer>
+    </footer>}
+    <script>
+      const yo = document.getElementById('yo') as HTMLAnchorElement;
+      const saludar = () => {
+        let quien: { nombre?: string } | null = null;
+        try { quien = JSON.parse(localStorage.getItem('psp-yo') ?? 'null'); } catch { /* sin permiso para leer: queda «Entrar» */ }
+        yo.textContent = quien?.nombre ? `Hola, ${quien.nombre}` : 'Entrar';
+      };
+      saludar();
+      addEventListener('psp-yo', saludar);
+      addEventListener('storage', saludar);
+    </script>
   </body>
 </html>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Agenda } from '../nucleo/api';
+import Citas from '../partes/Citas';
+import { traer } from '../servidor/psico';
+const agenda = (await traer<Agenda>('/agenda'))!;
+---
+<Base titulo="Pide una cita" descripcion="Elige con quién conversar, el día y la hora. Apoyo para estudiar, leer, organizarte o elegir carrera. Proyecto estudiantil, con personas de ejemplo.">
+  <div class="mar corto"><div class="ancho"><h1>Pide una cita</h1><p>Para estudiar mejor, leer sin sufrir, organizarte o elegir carrera. No hace falta que sea grave.</p></div></div>
+  {__DEMO__ ? <Citas inicial={{ atienden: [], dias: [] }} client:only="preact"><div class="ancho" slot="fallback"><p role="status">Buscando horas libres…</p></div></Citas> : <Citas inicial={agenda} client:load />}
+</Base>

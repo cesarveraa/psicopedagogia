@@ -1,0 +1,9 @@
+.git
+.env*
+.astro
+/datos
+dist
+dist-demo
+docs
+node_modules
+version-original

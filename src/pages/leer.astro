@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import Leer from '../partes/Leer';
+if (!__DEMO__) return Astro.redirect('/noticias');
+---
+<Base titulo="Leer" descripcion="Lo que se creó en esta demostración." privada><Leer client:only="preact" /></Base>
