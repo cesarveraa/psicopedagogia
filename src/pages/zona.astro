@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Secciones } from '../nucleo/api';
+import { Actividades, EnCurso, Encabezado, Presentacion } from '../partes/Secciones';
+import { traer } from '../servidor/psico';
+const datos = (await traer<Secciones>('/secciones'))!;
+---
+<Base titulo="Zona de Aprendizaje" descripcion="Estudiantes que ayudan a estudiantes: quiénes son, cómo unirse y qué hacen en la Zona de Aprendizaje. Actividades de ejemplo.">
+  <Encabezado inicial={datos} clave="zona" client:load />
+  <section class="ancho" aria-label="Quiénes somos y cómo unirse"><Presentacion inicial={datos} de="zona" client:load /></section>
+  <Actividades inicial={datos} grupo="Zona: lo que hicimos" titulo="Lo que hacemos" client:load />
+  <EnCurso inicial={datos} grupo="Zona: en curso" client:load />
+</Base>

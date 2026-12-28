@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Secciones } from '../nucleo/api';
+import { Actividades, EnCurso, Encabezado, Presentacion } from '../partes/Secciones';
+import { traer } from '../servidor/psico';
+const datos = (await traer<Secciones>('/secciones'))!;
+---
+<Base titulo="Sociedad Científica Estudiantil" descripcion="La Sociedad Científica Estudiantil de Psicopedagogía: quiénes son, cómo unirse y qué investigan. Actividades de ejemplo.">
+  <Encabezado inicial={datos} clave="sce" client:load />
+  <section class="ancho" aria-label="Quiénes somos y cómo unirse"><Presentacion inicial={datos} de="sce" client:load /></section>
+  <Actividades inicial={datos} grupo="SCE: lo que hicimos" titulo="Acciones investigativas" client:load />
+  <EnCurso inicial={datos} grupo="SCE: en curso" client:load />
+</Base>

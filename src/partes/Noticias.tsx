@@ -22,6 +22,8 @@ export function UltimasNoticias({ inicial, sin }: { inicial: Noticia[]; sin?: st
 
 export function ListaNoticias({ inicial }: { inicial: Noticia[] }) {
   const noticias = useDatos('/noticias', inicial), [q, buscar] = useState(''), [area, elegir] = useState('');
+  // El buscador del menú llega aquí con lo que se escribió.
+  useEffect(() => buscar(new URLSearchParams(location.search).get('q') ?? ''), []);
   const plano = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const visibles = noticias.filter((n) => (!area || n.area === area) && plano(`${n.titulo} ${n.resumen} ${n.texto}`).includes(plano(q.trim())));
   return (

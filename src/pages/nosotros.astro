@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { ir } from '../lib/pedir';
+import type { Carrera, Secciones } from '../nucleo/api';
+import { Docentes } from '../partes/Carrera';
+import { Encabezado, MisionVision } from '../partes/Secciones';
+import { traer } from '../servidor/psico';
+const datos = (await traer<Carrera>('/carrera'))!, secciones = (await traer<Secciones>('/secciones'))!;
+---
+<Base titulo="Nosotros" descripcion="Misión, visión y docentes de la carrera de Psicopedagogía. Proyecto estudiantil con docentes de ejemplo.">
+  <Encabezado inicial={secciones} clave="nosotros" client:load />
+  <section class="ancho" aria-label="Misión y visión"><MisionVision inicial={secciones} client:load /></section>
+  <h2 class="banda" id="familia">Nuestra familia</h2>
+  <section class="ancho" aria-labelledby="familia">
+    {__DEMO__ ? <Docentes inicial={datos} client:load /> : <Docentes inicial={datos} />}
+  </section>
+  <h2 class="banda" id="contacto">Contáctanos</h2>
+  <section class="ancho" aria-labelledby="contacto">
+    <p>La mejor manera de conversar es con una cita: eliges con quién, el día y la hora.</p>
+    <a class="boton" href={ir('/citas')}>Pedir una cita</a>
+  </section>
+</Base>

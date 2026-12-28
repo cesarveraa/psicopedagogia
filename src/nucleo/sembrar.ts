@@ -4,12 +4,24 @@ import { FRASES } from '../datos/frases';
 import { NOTICIAS } from '../datos/noticias';
 import { PRODUCTOS } from '../datos/productos';
 import { TERMINOS } from '../datos/psicopedia';
+import { ACTIVIDADES, PAGINAS } from '../datos/secciones';
 import { juntos, type Base } from './base';
 import { DURA, enBolivia, horasDe, diaDe, sumarDias } from './citas';
 
+/** Las secciones se cargan aparte: las bases que ya existían no las tienen. */
+function sembrarSecciones(b: Base): boolean {
+  if (b.uno('SELECT 1 FROM paginas')) return false;
+  juntos(b, () => {
+    for (const p of PAGINAS) b.hacer('INSERT INTO paginas (clave, donde, titulo, texto) VALUES (?, ?, ?, ?)', ...p);
+    for (const [grupo, titulo, detalle, texto, dibujo = ''] of ACTIVIDADES) b.hacer('INSERT INTO actividades (grupo, titulo, detalle, texto, dibujo) VALUES (?, ?, ?, ?, ?)', grupo, titulo, detalle, texto, dibujo);
+  });
+  return true;
+}
+
 /** Los contenidos con los que arranca la página. Solo se cargan si la base está vacía. */
 export function sembrarContenidos(b: Base): boolean {
-  if (b.uno('SELECT 1 FROM materias')) return false;
+  const secciones = sembrarSecciones(b);
+  if (b.uno('SELECT 1 FROM materias')) return secciones;
   juntos(b, () => {
     for (const n of NOTICIAS) b.hacer('INSERT INTO noticias (slug, titulo, fecha, area, resumen, texto) VALUES (?, ?, ?, ?, ?, ?)', n.slug, n.titulo, n.fecha, n.area, n.resumen, n.parrafos.join('\n\n'));
     for (const t of TERMINOS) b.hacer('INSERT INTO terminos (nombre, area, texto, ayuda) VALUES (?, ?, ?, ?)', t.nombre, t.area, t.texto, t.ayuda);

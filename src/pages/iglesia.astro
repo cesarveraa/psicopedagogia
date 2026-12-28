@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Secciones } from '../nucleo/api';
+import { Encabezado, Obras } from '../partes/Secciones';
+import { traer } from '../servidor/psico';
+const datos = (await traer<Secciones>('/secciones'))!;
+---
+<Base titulo="Obras sociales de la Iglesia" descripcion="Hogares, escuelas, bibliotecas y comedores de Bolivia donde la Psicopedagogía puede ayudar. Proyecto estudiantil.">
+  <Encabezado inicial={datos} clave="iglesia" client:load />
+  <section class="ancho" aria-labelledby="instituciones">
+    <h2 id="instituciones" class="grande">Las instituciones</h2>
+    {__DEMO__ ? <Obras inicial={datos} client:load /> : <Obras inicial={datos} />}
+  </section>
+</Base>

@@ -225,6 +225,21 @@ describe('otros contenidos', () => {
     expect((await pedir('jefa', 'POST', '/panel/contenidos/cursos', { titulo: 'x', tipo: 'Curso', duracion: 'x', texto: 'x', enlace: 'javascript:alert(1)' }))[0]).toBe(400);
     expect((await pedir<Termino[]>(null, 'GET', '/publico/terminos'))[1].length).toBeGreaterThan(5);
   });
+  it('los textos de las páginas se cambian, pero no se agregan ni se borran', async () => {
+    const [, filas] = await pedir<{ id: number; clave: string }[]>('jefa', 'GET', '/panel/contenidos/paginas');
+    const { id } = filas.find((f) => f.clave === 'sce')!;
+    expect((await pedir('jefa', 'POST', '/panel/contenidos/paginas', { titulo: 'Otra', texto: 'Hola' }))[0]).toBe(409);
+    expect((await pedir('jefa', 'DELETE', `/panel/contenidos/paginas/${id}`))[0]).toBe(409);
+    expect((await pedir('ana', 'PUT', `/panel/contenidos/paginas/${id}`, { titulo: 'SCE', texto: 'Hola' }))[0]).toBe(403);
+    expect((await pedir('jefa', 'PUT', `/panel/contenidos/paginas/${id}`, { titulo: 'SCE', texto: 'Hola' }))[0]).toBe(200);
+    expect((await pedir(null, 'GET', '/publico/secciones'))[1]).toMatchObject({ paginas: { sce: { titulo: 'SCE', texto: 'Hola' } } });
+  });
+  it('una base que ya existía recibe las secciones sin perder lo suyo', async () => {
+    base.correr("DELETE FROM paginas; DELETE FROM actividades; DELETE FROM frases; INSERT INTO frases (texto) VALUES ('La mía')");
+    sembrarContenidos(base);
+    expect((await pedir(null, 'GET', '/publico/frases'))[1]).toEqual(['La mía']);
+    expect((await pedir(null, 'GET', '/publico/secciones'))[1]).toMatchObject({ paginas: { mision: { titulo: 'Misión' } } });
+  });
   it('si una materia cambia de nombre, sigue siendo requisito', async () => {
     const [, todas] = await pedir<{ id: number; nombre: string; paralelos: string }[]>('jefa', 'GET', '/panel/contenidos/materias'), m = todas.find((x) => x.nombre === 'Psicología General')!;
     const cuerpo = { ...m, paralelos: JSON.parse(m.paralelos), nombre: 'Psicología I' };

@@ -9,6 +9,7 @@ import { Editor } from './Editor';
 
 const ICONOS: Record<string, string> = {
   resumen: 'M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z', citas: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4', atencion: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2',
+  paginas: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5', actividades: 'M12 21v-9M12 12c0-4 3-6 7-6 0 4-3 6-7 6M12 15c0-3-3-5-6-5 0 3 3 5 6 5',
   noticias: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7', comentarios: 'M4 5h16v11H10l-5 4v-4H4z', terminos: 'M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14',
   materias: 'M3 9l9-5 9 5-9 5zM7 11v5c3 2 7 2 10 0v-5', docentes: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 20c1-5 15-5 16 0', cursos: 'M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10M9 14l-1 7 4-2 4 2-1-7',
   productos: 'M5 8h14l1 12H4zM9 8c0-5 6-5 6 0', pedidos: 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10', frases: 'M5 6h14v9h-6l-4 4v-4H5z', cuentas: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 19c0-5 12-5 12 0M16 11a3 3 0 1 0-1-6M17 14c3 0 4 2 4 5',
@@ -18,6 +19,7 @@ const Icono = ({ de }: { de: string }) => <svg viewBox="0 0 24 24" width="21" he
 const MENU: { id: string; nombre: string; soloAdmin?: boolean; cuenta?: 'porConfirmar' | 'comentarios' | 'pedidos' }[] = [
   { id: 'resumen', nombre: 'Resumen' }, { id: 'citas', nombre: 'Citas', cuenta: 'porConfirmar' }, { id: 'atencion', nombre: 'Horas de atención' },
   { id: 'noticias', nombre: 'Noticias', soloAdmin: true }, { id: 'comentarios', nombre: 'Comentarios', soloAdmin: true, cuenta: 'comentarios' }, { id: 'terminos', nombre: 'Psicopedia', soloAdmin: true },
+  { id: 'paginas', nombre: 'Textos de las páginas', soloAdmin: true }, { id: 'actividades', nombre: 'Actividades', soloAdmin: true },
   { id: 'materias', nombre: 'Materias', soloAdmin: true }, { id: 'docentes', nombre: 'Docentes', soloAdmin: true }, { id: 'cursos', nombre: 'Posgrado y cursos', soloAdmin: true },
   { id: 'productos', nombre: 'Productos', soloAdmin: true }, { id: 'pedidos', nombre: 'Pedidos', soloAdmin: true, cuenta: 'pedidos' }, { id: 'frases', nombre: 'Frases de Pulpi', soloAdmin: true }, { id: 'cuentas', nombre: 'Cuentas', soloAdmin: true },
 ];

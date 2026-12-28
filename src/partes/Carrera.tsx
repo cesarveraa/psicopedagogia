@@ -1,33 +1,49 @@
 import { useState } from 'preact/hooks';
-import { DIAS, nombreArea, slugDe, type Materia } from '../datos/carrera';
+import { AREAS, DIAS, nombreArea, slugDe, type Materia } from '../datos/carrera';
 import { ir } from '../lib/pedir';
 import type { Carrera, Termino } from '../nucleo/api';
 import { aMateria, cuantos, useDatos } from './comunes';
 
-const Lista = ({ materias }: { materias: Materia[] }) => (
-  <ul class="materias">{materias.map((m) => <li key={m.slug}><a class={`materia ${m.area}`} href={aMateria(m.slug)}>{m.nombre}<small>{m.creditos} créditos</small></a></li>)}</ul>
-);
+const COLUMNAS = ['base', 'clinica', 'educativa', 'laboral', 'social'] as const;
+/** «Teorías del Aprendizaje» es TA; «Intervención Clínica II», ICII. */
 
+/** La malla de 2024: semestres hacia abajo, áreas a lo ancho. */
 export function Malla({ inicial }: { inicial: Carrera }) {
-  const { materias } = useDatos('/carrera', inicial);
-  const semestres = Array.from({ length: 8 }, (_, i) => materias.filter((m) => m.semestre === i + 1 && !m.optativa));
-  const optativas = materias.filter((m) => m.optativa), todas = semestres.flat();
+  const { materias } = useDatos('/carrera', inicial), [marcada, marcar] = useState<Materia>();
+  const malla = materias.filter((m) => !m.optativa), semestres = [...new Set(malla.map((m) => m.semestre))].sort((a, b) => a - b);
+  const papel = (m: Materia) => (!marcada ? '' : m.slug === marcada.slug ? 'esta' : m.nombre === marcada.requisito ? 'antes' : m.requisito === marcada.nombre ? 'despues' : '');
   return (
     <>
-      <p>{todas.reduce((s, m) => s + m.creditos, 0)} créditos en {todas.length} materias. El color dice a qué área pertenece cada una.</p>
-      <ul class="leyenda">{(['base', 'clinica', 'educativa', 'social', 'laboral'] as const).map((a) => <li><i class={a} />{nombreArea(a)}</li>)}</ul>
-      <ol class="malla">{semestres.map((ms, i) => <li><h3>Semestre {i + 1}</h3><Lista materias={ms} /></li>)}</ol>
-      {optativas.length > 0 && <><h3 class="sub">Optativas</h3><Lista materias={optativas} /></>}
+      <p>{malla.reduce((s, m) => s + m.creditos, 0)} créditos en {malla.length} materias. Al pasar por una se marcan la que necesitas antes y las que te abre. Tócala para ver de qué trata y sus horarios.</p>
+      <div class="malla-caja" role="region" aria-labelledby="malla" tabIndex={0}>
+        <table class={`malla ${marcada ? 'marcando' : ''}`} onMouseLeave={() => marcar(undefined)}>
+          <thead><tr><th scope="col"><abbr title="Semestre">S</abbr></th>{COLUMNAS.map((a) => <th scope="col" key={a}>{a === 'base' ? 'Básica' : AREAS[a].nombre}</th>)}</tr></thead>
+          <tbody>{semestres.map((s) => (
+            <tr key={s}><th scope="row"><span>Semestre </span>{s}</th>{COLUMNAS.map((a) => (
+              <td key={a}>{malla.filter((m) => m.semestre === s && m.area === a).map((m) => (
+                <a key={m.slug} class={`casillero ${a} ${papel(m)}`} href={aMateria(m.slug)} onMouseEnter={() => marcar(m)} onFocus={() => marcar(m)} onBlur={() => marcar(undefined)}>
+                  <strong>{m.nombre}</strong><span>{m.creditos} créditos</span><span>Req: {m.requisito ?? 'Ninguno'}</span>
+                </a>
+              ))}</td>
+            ))}</tr>
+          ))}</tbody>
+        </table>
+      </div>
     </>
   );
 }
-export function Cursos({ inicial }: { inicial: Carrera }) {
-  const { cursos } = useDatos('/carrera', inicial);
+export function Optativas({ inicial }: { inicial: Carrera }) {
+  const lista = useDatos('/carrera', inicial).materias.filter((m) => m.optativa);
+  return <ul class="optativas">{lista.map((m) => <li key={m.slug} class={m.area}><h3><a href={aMateria(m.slug)}>{m.nombre}</a></h3><p>{m.texto}</p><p class="tipo">{m.creditos} créditos, desde el {m.semestre}.º semestre</p></li>)}</ul>;
+}
+export function Cursos({ inicial, posgrado }: { inicial: Carrera; posgrado: boolean }) {
+  const cursos = useDatos('/carrera', inicial).cursos.filter((c) => (c.tipo === 'Maestría' || c.tipo === 'Diplomado') === posgrado);
+  if (cursos.length === 0) return <p>Por ahora no hay ninguno abierto.</p>;
   return <ul class="cursos">{cursos.map((c) => <li key={c.id}><p class="tipo">{c.tipo}, {c.duracion}</p><h3>{c.titulo}</h3><p>{c.texto}</p>{c.enlace && <a class="enlace" href={c.enlace} rel="noopener">Inscribirse</a>}</li>)}</ul>;
 }
 export function Docentes({ inicial }: { inicial: Carrera }) {
   const { docentes } = useDatos('/carrera', inicial);
-  return <ul class="docentes">{docentes.map((d) => <li><span class={d.area} aria-hidden="true">{d.nombre.split(' ').slice(0, 2).map((p) => p[0]).join('')}</span><div><strong>{d.nombre}</strong><p>{d.tema}</p></div></li>)}</ul>;
+  return <ul class="docentes">{docentes.map((d) => <li><span class={d.area} aria-hidden="true">{d.nombre.split(' ').slice(0, 2).map((p) => p[0]).join('')}</span><strong>{d.nombre}</strong><p>{d.tema}</p></li>)}</ul>;
 }
 
 export function UnaMateria({ inicial, slug }: { inicial: Carrera; slug: string }) {

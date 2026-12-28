@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { ir } from '../lib/pedir';
+import type { Carrera } from '../nucleo/api';
+import { Cursos } from '../partes/Carrera';
+import { traer } from '../servidor/psico';
+const datos = (await traer<Carrera>('/carrera'))!;
+const partes = [['posgrado', 'Posgrado', true], ['continua', 'Formación continua', false]] as const;
+---
+<Base titulo="Posgrado y formación continua" descripcion="Maestrías, diplomados, cursos y talleres para seguir aprendiendo Psicopedagogía. Proyecto estudiantil con cursos de ejemplo.">
+  <div class="mar corto"><div class="ancho"><h1>Posgrado y cursos</h1><p>Para especializarte, ponerte al día o probar un tema nuevo, sin dejar de trabajar.</p></div></div>
+  {partes.map(([id, titulo, posgrado]) => (
+    <section class="ancho" aria-labelledby={id}>
+      <h2 id={id} class="grande">{titulo}</h2>
+      {__DEMO__ ? <Cursos inicial={datos} posgrado={posgrado} client:load /> : <Cursos inicial={datos} posgrado={posgrado} />}
+    </section>
+  ))}
+  <section class="ancho">
+    <div class="oficial"><img src={ir('/escudo.webp')} alt="" width="84" height="112" loading="lazy" /><div><h2>¿Quieres saber más?</h2><p>La oferta verdadera está en la página oficial de la UCB.</p><a class="boton" href="https://lpz.ucb.edu.bo/" rel="noopener">Ir a la página oficial</a></div></div>
+  </section>
+</Base>

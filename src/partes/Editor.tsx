@@ -88,24 +88,24 @@ export function Editor({ tipo }: { tipo: TipoContenido }) {
   if (v) {
     return (
       <form class="hoja campos editor" onSubmit={(e) => { e.preventDefault(); hacer(async () => { await pedir(id ? 'PUT' : 'POST', `/panel/contenidos/${tipo}${id ? `/${id}` : ''}`, v); await leer(); cerrar('Guardado.'); }); }}>
-        <h2>{id ? String(v[d.titulo]) || 'Sin título' : d.nuevo}</h2>
+        <h2>{id ? String(v[d.titulo]) || 'Sin título' : d.nuevo}</h2>{'donde' in v && <p>Se ve en: {String(v.donde)}.</p>}
         {d.campos.map((c) => <UnCampo key={c.clave} c={c} v={v[c.clave]} cambiar={(x) => editar({ ...v, [c.clave]: x })} filas={filas ?? []} propia={id} />)}
         {error && <Error_>{error}</Error_>}
         <div class="acciones"><button class="boton" disabled={ocupado}>Guardar</button><button type="button" class="boton claro" onClick={() => abrir()}>Volver sin guardar</button>
-          {id && (borrar ? <><span>¿Borrar {d.uno}? No se puede deshacer.</span><button type="button" class="boton peligro" disabled={ocupado} onClick={() => hacer(async () => { await pedir('DELETE', `/panel/contenidos/${tipo}/${id}`); await leer(); cerrar('Borrado.'); })}>Sí, borrar</button></> : <button type="button" class="texto" onClick={() => preguntar(true)}>Borrar</button>)}</div>
+          {id && !d.fijo && (borrar ? <><span>¿Borrar {d.uno}? No se puede deshacer.</span><button type="button" class="boton peligro" disabled={ocupado} onClick={() => hacer(async () => { await pedir('DELETE', `/panel/contenidos/${tipo}/${id}`); await leer(); cerrar('Borrado.'); })}>Sí, borrar</button></> : <button type="button" class="texto" onClick={() => preguntar(true)}>Borrar</button>)}</div>
       </form>
     );
   }
   const visibles = filas?.filter((f) => String(f[d.titulo]).toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <>
-      <div class="filtros"><label class="buscar">Buscar<input type="search" value={q} onInput={(e) => buscar(e.currentTarget.value)} /></label><button type="button" class="boton" onClick={() => abrir(nuevaFila(d))}>{d.nuevo}</button></div>
+      <div class="filtros"><label class="buscar">Buscar<input type="search" value={q} onInput={(e) => buscar(e.currentTarget.value)} /></label>{!d.fijo && <button type="button" class="boton" onClick={() => abrir(nuevaFila(d))}>{d.nuevo}</button>}</div>
       <p class="bien" role="status">{bien}</p>{error && <Error_>{error}</Error_>}
       {visibles?.length === 0 && <p>No hay nada aquí.</p>}
       <ul class="lista hoja filas">{visibles?.map((f) => (
         <li key={f.id}>{'area' in f && <i class={String(f.area)} />}
           <button type="button" onClick={() => abrir({ ...f, ...(tipo === 'materias' && { paralelos: JSON.parse(String(f.paralelos)) }) })}>{f[d.titulo]}</button>
-          <span>{tipo === 'noticias' ? (f.publicada ? String(f.fecha) : 'Borrador') : tipo === 'materias' ? (f.optativa ? 'Optativa' : `Semestre ${f.semestre}`) : tipo === 'productos' ? `Bs ${f.precio}${f.disponible ? '' : ', pausado'}` : tipo === 'cursos' ? f.tipo : ''}</span>
+          <span>{tipo === 'noticias' ? (f.publicada ? String(f.fecha) : 'Borrador') : tipo === 'materias' ? (f.optativa ? 'Optativa' : `Semestre ${f.semestre}`) : tipo === 'productos' ? `Bs ${f.precio}${f.disponible ? '' : ', pausado'}` : tipo === 'cursos' ? f.tipo : tipo === 'paginas' ? f.donde : tipo === 'actividades' ? f.grupo : ''}</span>
           {((tipo === 'noticias' && f.publicada === 1) || tipo === 'materias') && <a href={tipo === 'noticias' ? aNoticia(String(f.slug)) : aMateria(String(f.slug))}>Ver</a>}
         </li>
       ))}</ul>

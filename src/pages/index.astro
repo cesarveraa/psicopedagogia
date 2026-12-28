@@ -2,23 +2,36 @@
 import Base from '../layouts/Base.astro';
 import { AREAS } from '../datos/carrera';
 import { ir } from '../lib/pedir';
-import type { Noticia } from '../nucleo/api';
+import type { Noticia, Secciones } from '../nucleo/api';
 import { Globo } from '../partes/Carrera';
 import { UltimasNoticias } from '../partes/Noticias';
+import { Bienvenida, MisionVision } from '../partes/Secciones';
 import { traer } from '../servidor/psico';
-const noticias = (await traer<Noticia[]>('/noticias'))!, frases = (await traer<string[]>('/frases'))!;
+const noticias = (await traer<Noticia[]>('/noticias'))!, frases = (await traer<string[]>('/frases'))!, secciones = (await traer<Secciones>('/secciones'))!;
+const accesos = [
+  ['Inscripciones', 'https://lpz.ucb.edu.bo/inscripciones-estudiantes-nuevos/', 'M4 5h10M4 5v15h15V11M9 15l1-4 9-9 3 3-9 9z'],
+  ['Tarifario', 'https://lpz.ucb.edu.bo/estudiantes/tarifario-oficial/', 'M3 6h18v12H3zM3 10h18M6 15h4'],
+  ['Becas', 'https://lpz.ucb.edu.bo/becas/', 'M8 4h8v6a4 4 0 0 1-8 0zM8 5H4c0 4 2 6 4 6M16 5h4c0 4-2 6-4 6M12 14v4M8 20h8'],
+];
 ---
 <Base titulo="Psicopedagogía: aprender también se aprende" descripcion="Qué es la Psicopedagogía, sus cuatro áreas, las materias y un armador de horarios y citas para conversar. Proyecto estudiantil hecho en la UCB La Paz.">
   <section class="mar">
     <div class="portada">
       <div>
-        <h1>Aprender también se aprende</h1>
-        <p>La Psicopedagogía estudia cómo aprendemos y ayuda cuando cuesta. En el aula, en la consulta, en el barrio y en el trabajo.</p>
+        <Bienvenida inicial={secciones} client:load />
         <div class="acciones"><a class="boton" href={ir('/carrera')}>Conoce la carrera</a><a class="boton claro" href={ir('/citas')}>Pide una cita</a></div>
       </div>
       <Globo inicial={frases} client:load />
     </div>
   </section>
+
+  <section class="ancho" aria-labelledby="noticias">
+    <h2 id="noticias" class="grande">Noticias</h2>
+    {__DEMO__ ? <UltimasNoticias inicial={noticias} client:load /> : <UltimasNoticias inicial={noticias} />}
+    <a class="boton" href={ir('/noticias')}>Más noticias</a>
+  </section>
+
+  <section class="ancho" aria-label="Misión y visión"><MisionVision inicial={secciones} client:load /></section>
 
   <section class="ancho" aria-labelledby="areas">
     <h2 id="areas" class="grande">Una carrera, cuatro lugares donde trabajar</h2>
@@ -49,9 +62,10 @@ const noticias = (await traer<Noticia[]>('/noticias'))!, frases = (await traer<s
     </div>
   </section>
 
-  <section class="ancho" aria-labelledby="noticias">
-    <h2 id="noticias" class="grande">Lo que está pasando</h2>
-    {__DEMO__ ? <UltimasNoticias inicial={noticias} client:load /> : <UltimasNoticias inicial={noticias} />}
-    <a class="enlace" href={ir('/noticias')}>Ver todas las noticias</a>
+
+  <section class="ancho" aria-labelledby="universidad">
+    <h2 id="universidad" class="grande">¡Conoce la universidad!</h2>
+    <div class="oficial"><img src={ir('/escudo.webp')} alt="" width="84" height="112" loading="lazy" /><div><h3>La carrera en la UCB La Paz</h3><p>El plan de estudios, los requisitos y las fechas verdaderas están en la página oficial.</p><a class="boton" href="https://lpz.ucb.edu.bo/pregrado/psicopedagogia/" rel="noopener">Ir a la página oficial</a></div></div>
+    <ul class="accesos">{accesos.map(([t, a, d]) => <li><a href={a} rel="noopener"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d={d} /></svg>{t}</a></li>)}</ul>
   </section>
 </Base>

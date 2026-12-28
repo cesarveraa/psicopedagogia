@@ -1,44 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
 import { AREAS } from '../datos/carrera';
-import type { Carrera } from '../nucleo/api';
-import { Cursos, Docentes, Malla } from '../partes/Carrera';
+import { ir } from '../lib/pedir';
+import type { Carrera, Secciones } from '../nucleo/api';
+import { Malla, Optativas } from '../partes/Carrera';
+import { Encabezado, LaCarrera } from '../partes/Secciones';
 import { traer } from '../servidor/psico';
-const datos = (await traer<Carrera>('/carrera'))!;
-const graduacion = [
-  ['Tesis', 'Una investigación propia, con una pregunta que nadie respondió por ti.'],
-  ['Proyecto de grado', 'Una solución para una institución, de la idea a la propuesta completa.'],
-  ['Trabajo dirigido', 'Un trabajo dentro de una institución, con un tutor de cada lado.'],
-  ['Excelencia', 'Para quien mantuvo un promedio sobresaliente durante toda la carrera.'],
+const datos = (await traer<Carrera>('/carrera'))!, secciones = (await traer<Secciones>('/secciones'))!;
+const tarjetas = [
+  { titulo: 'Duración de la carrera', icono: 'tiempo' as const, texto: 'Ocho semestres.\n\nEn el último haces la práctica profesional, con acompañamiento, en un colegio, un centro o una institución.' },
+  { titulo: 'Áreas de estudio', icono: 'libro' as const, texto: Object.values(AREAS).map((a) => `- **${a.nombre}:** ${a.lema.toLowerCase()}.`).join('\n') },
+  { titulo: 'Modalidades de graduación', icono: 'grado' as const, texto: '- Graduación por excelencia\n- Tesis\n- Proyecto de grado\n- Trabajo dirigido\n- Graduación vía diplomado' },
 ];
 ---
-<Base titulo="La carrera" descripcion="Las cuatro áreas de la Psicopedagogía, una malla de ocho semestres con sus materias, optativas, posgrado, docentes y formas de graduarse. Proyecto estudiantil.">
-  <div class="mar corto"><div class="ancho"><h1>La carrera</h1><p>Ocho semestres para aprender cómo aprenden los demás. Al terminar puedes crear, llevar adelante y evaluar propuestas educativas, presenciales o virtuales.</p></div></div>
+<Base titulo="Pregrado" descripcion="La malla curricular de Psicopedagogía en ocho semestres y cinco áreas, con materias, requisitos, optativas y formas de graduarse. Proyecto estudiantil.">
+  <Encabezado inicial={secciones} clave="pregrado" client:load />
+
+  <section class="ancho" aria-labelledby="carrera">
+    <h2 id="carrera" class="grande">La carrera</h2>
+    <LaCarrera datos={tarjetas} client:load />
+  </section>
+
+  <section class="ancho" aria-labelledby="malla">
+    <h2 id="malla" class="grande">Malla curricular</h2>
+    <Malla inicial={datos} client:load />
+  </section>
+
+  <section class="ancho" aria-labelledby="optativas">
+    <h2 id="optativas" class="grande">Materias optativas</h2>
+    {__DEMO__ ? <Optativas inicial={datos} client:load /> : <Optativas inicial={datos} />}
+  </section>
+
+  <section class="ancho franja" aria-labelledby="horarios">
+    <div>
+      <h2 id="horarios" class="grande">Horarios</h2>
+      <p>Mira los paralelos de cada materia y arma tu semestre sin choques. Pulpi prueba todas las combinaciones por ti.</p>
+      <a class="boton" href={ir('/horarios')}>Armar mi horario</a>
+    </div>
+    <div class="mini" aria-hidden="true">
+      {['clinica', 'base', '', 'educativa', '', 'social', 'clinica', 'laboral', 'educativa', 'base', '', '', 'laboral', '', 'social'].map((a) => <span class={a} />)}
+    </div>
+  </section>
 
   <section class="ancho" aria-labelledby="areas">
     <h2 id="areas" class="grande">Las cuatro áreas</h2>
     <div class="areas">
       {Object.entries(AREAS).map(([id, a]) => <div class={`area ${id}`} id={id}><h3>{a.nombre}</h3><p class="lema">{a.lema}</p><p>{a.texto}</p><p><strong>Dónde se trabaja:</strong> {a.donde}</p></div>)}
     </div>
-  </section>
-
-  <section class="ancho" aria-labelledby="malla">
-    <h2 id="malla" class="grande">Malla curricular</h2>
-    {__DEMO__ ? <Malla inicial={datos} client:load /> : <Malla inicial={datos} />}
-  </section>
-
-  <section class="ancho" aria-labelledby="grado">
-    <h2 id="grado" class="grande">Formas de graduarte</h2>
-    <dl class="graduacion">{graduacion.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-  </section>
-
-  <section class="ancho" aria-labelledby="posgrado">
-    <h2 id="posgrado" class="grande">Para seguir aprendiendo</h2>
-    {__DEMO__ ? <Cursos inicial={datos} client:load /> : <Cursos inicial={datos} />}
-  </section>
-
-  <section class="ancho" aria-labelledby="docentes">
-    <h2 id="docentes" class="grande">Docentes</h2>
-    {__DEMO__ ? <Docentes inicial={datos} client:load /> : <Docentes inicial={datos} />}
   </section>
 </Base>

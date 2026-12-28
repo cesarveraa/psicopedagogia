@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { ir } from '../lib/pedir';
+import type { Secciones } from '../nucleo/api';
+import { Actividades, Encabezado } from '../partes/Secciones';
+import { traer } from '../servidor/psico';
+const datos = (await traer<Secciones>('/secciones'))!;
+---
+<Base titulo="Sembrando Semillas de Paz" descripcion="Actividades de Sembrando Semillas en la universidad, en el departamento y en otros países. Proyecto estudiantil con actividades de ejemplo.">
+  <div class="con-logo"><Encabezado inicial={datos} clave="semillas" client:load /><img src={ir('/obras/semillas.webp')} alt="Logotipo de Sembrando Semillas: una paloma con una hoja" width="420" height="364" /></div>
+  <Actividades inicial={datos} grupo="Semillas: en la universidad" titulo="En la universidad" client:load />
+  <Actividades inicial={datos} grupo="Semillas: en el departamento" titulo="En el departamento" client:load />
+  <Actividades inicial={datos} grupo="Semillas: en otros países" titulo="En otros países" client:load />
+</Base>

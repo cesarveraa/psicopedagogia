@@ -1,4 +1,5 @@
 import { AREAS, slugDe, type Area, type Docente, type Materia, type Paralelo } from '../datos/carrera';
+import type { Grupo } from '../datos/secciones';
 import { juntos, type Base, type Valor } from './base';
 import { ANTES, ESTADOS, MAXIMO, MOTIVOS, diaDe, enBolivia, esFecha, esHora, horasDe, libres, momentoDe, quienesAtienden, sumarDias, type Atiende, type Bloque, type Dia, type EstadoCita } from './citas';
 import { CONTENIDOS, type Campo, type Fila, type TipoContenido } from './contenidos';
@@ -11,6 +12,8 @@ export interface NoticiaEntera extends Noticia { gustos: number; miGusto: boolea
 export interface Termino { id: number; nombre: string; area: Area; texto: string; ayuda: string }
 export interface Curso { id: number; titulo: string; tipo: string; duracion: string; texto: string; enlace: string }
 export interface Carrera { materias: Materia[]; docentes: Docente[]; cursos: Curso[] }
+export interface Actividad { id: number; grupo: Grupo; titulo: string; detalle: string; texto: string; foto: number | null; dibujo: string }
+export interface Secciones { paginas: Record<string, { titulo: string; texto: string }>; actividades: Actividad[] }
 export interface Producto { id: number; nombre: string; precio: number; texto: string; foto: number | null; fondo: string; forma: string; disponible: number }
 export interface Cita { id: number; fecha: string; hora: string; motivo: string; modo: 'presencial' | 'virtual'; nota: string; estado: EstadoCita; con: number; nombreCon: string; quien: number; nombreQuien: string; correoQuien: string; apunte: string }
 export interface Pedido { id: number; estado: 'nuevo' | 'aprobado' | 'rechazado' | 'entregado'; nota: string; creado: number; telefono: string; comprobante: number | null; nombre: string; correo: string; lineas: { nombre: string; precio: number; cantidad: number }[] }
@@ -164,7 +167,7 @@ export function crearApi({ base: b, ahora, cifrar, coincide, azar, huella }: Pie
   // ---------- Contenidos ----------
   const definicion = (tipo: string) => {
     if (!Object.hasOwn(CONTENIDOS, tipo)) throw new Falla(404, 'No existe esa sección.');
-    return CONTENIDOS[tipo as TipoContenido] as (typeof CONTENIDOS)[TipoContenido] & { campos: Campo[] };
+    return CONTENIDOS[tipo as TipoContenido] as (typeof CONTENIDOS)[TipoContenido] & { campos: Campo[]; fijo?: boolean };
   };
   function valorDe(c: Campo, v: unknown): Valor {
     switch (c.tipo) {
@@ -191,6 +194,7 @@ export function crearApi({ base: b, ahora, cifrar, coincide, azar, huella }: Pie
   const filas = (tipo: string): Fila[] => b.todos<Fila>(`SELECT * FROM ${tipo} ORDER BY ${definicion(tipo).orden}`);
   function guardarContenido(tipo: string, cuerpo: Datos, id?: number): Fila {
     const d = definicion(tipo);
+    if (d.fijo && id === undefined) throw new Falla(409, 'Estos textos se cambian, no se agregan.');
     const previa = id === undefined ? undefined : b.uno<Fila>(`SELECT * FROM ${tipo} WHERE id = ?`, id);
     if (id !== undefined && !previa) throw new Falla(404, 'Eso ya no existe.');
     const datos: Record<string, Valor> = Object.fromEntries(d.campos.map((c) => [c.clave, valorDe(c, cuerpo[c.clave])]));
@@ -260,6 +264,10 @@ export function crearApi({ base: b, ahora, cifrar, coincide, azar, huella }: Pie
     ['GET', /^\/publico\/noticias\/([\w-]+)$/, 'todos', ({ ids, yo }) => noticia(ids[0], yo)],
     ['GET', /^\/publico\/terminos$/, 'todos', () => b.todos<Termino>('SELECT * FROM terminos ORDER BY nombre COLLATE NOCASE')],
     ['GET', /^\/publico\/carrera$/, 'todos', (): Carrera => ({ materias: materias(), docentes: b.todos('SELECT nombre, area, tema FROM docentes ORDER BY id'), cursos: b.todos('SELECT * FROM cursos ORDER BY id') })],
+    ['GET', /^\/publico\/secciones$/, 'todos', (): Secciones => ({
+      paginas: Object.fromEntries(b.todos<{ clave: string; titulo: string; texto: string }>('SELECT clave, titulo, texto FROM paginas').map(({ clave, ...p }) => [clave, p])),
+      actividades: b.todos('SELECT * FROM actividades ORDER BY id'),
+    })],
     ['GET', /^\/publico\/productos$/, 'todos', () => b.todos<Producto>('SELECT * FROM productos WHERE disponible = 1 ORDER BY id')],
     ['GET', /^\/publico\/frases$/, 'todos', () => b.todos<{ texto: string }>('SELECT texto FROM frases ORDER BY id').map((f) => f.texto)],
     ['GET', /^\/publico\/agenda$/, 'todos', (): Agenda => ({ atienden: quienesAtienden(b), dias: libres(b, ahora()) })],
@@ -403,7 +411,7 @@ export function crearApi({ base: b, ahora, cifrar, coincide, azar, huella }: Pie
     ['POST', /^\/panel\/contenidos\/(\w+)$/, 'admin', ({ ids, cuerpo }) => ({ estado: 201, cuerpo: guardarContenido(ids[0], cuerpo) })],
     ['PUT', /^\/panel\/contenidos\/(\w+)\/(\d+)$/, 'admin', ({ ids, cuerpo }) => guardarContenido(ids[0], cuerpo, Number(ids[1]))],
     ['DELETE', /^\/panel\/contenidos\/(\w+)\/(\d+)$/, 'admin', ({ ids: [tipo, id] }) => {
-      definicion(tipo);
+      if (definicion(tipo).fijo) throw new Falla(409, 'Estos textos se cambian, no se borran.');
       const f = b.uno<Fila>(`SELECT * FROM ${tipo} WHERE id = ?`, Number(id));
       if (!f) throw new Falla(404, 'Eso ya no existe.');
       juntos(b, () => {

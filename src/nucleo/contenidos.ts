@@ -1,7 +1,9 @@
+import { GRUPOS } from '../datos/secciones';
+
 /** Lo que se edita desde el panel. El servidor valida con esto y el panel arma sus formularios con lo mismo. */
 export type TipoCampo = 'texto' | 'largo' | 'escrito' | 'numero' | 'area' | 'fecha' | 'si' | 'foto' | 'opcion' | 'enlace' | 'requisito' | 'paralelos';
 export interface Campo { clave: string; nombre: string; tipo: TipoCampo; maximo?: number; minimo?: number; opcional?: boolean; opciones?: string[]; ayuda?: string }
-export interface Contenido { nombre: string; uno: string; nuevo: string; titulo: string; orden: string; campos: Campo[] }
+export interface Contenido { nombre: string; uno: string; nuevo: string; titulo: string; orden: string; campos: Campo[]; /** Se cambia, pero no se crea ni se borra. */ fijo?: boolean }
 
 const area: Campo = { clave: 'area', nombre: 'Área', tipo: 'area' };
 
@@ -15,6 +17,20 @@ export const CONTENIDOS = {
       { clave: 'texto', nombre: 'Texto', tipo: 'escrito', maximo: 12000 },
       { clave: 'foto', nombre: 'Foto', tipo: 'foto', opcional: true },
       { clave: 'publicada', nombre: 'Publicada', tipo: 'si', ayuda: 'Sin marcar queda como borrador.' },
+    ],
+  },
+  paginas: {
+    nombre: 'Textos de las páginas', uno: 'el texto', nuevo: '', titulo: 'titulo', orden: 'id', fijo: true,
+    campos: [{ clave: 'titulo', nombre: 'Título', tipo: 'texto', maximo: 80 }, { clave: 'texto', nombre: 'Texto', tipo: 'escrito', maximo: 1500 }],
+  },
+  actividades: {
+    nombre: 'Actividades e instituciones', uno: 'la actividad', nuevo: 'Nueva actividad', titulo: 'titulo', orden: 'id',
+    campos: [
+      { clave: 'grupo', nombre: 'Dónde aparece', tipo: 'opcion', opciones: [...GRUPOS] },
+      { clave: 'titulo', nombre: 'Título', tipo: 'texto', maximo: 90 },
+      { clave: 'detalle', nombre: 'Tema', tipo: 'texto', maximo: 60 },
+      { clave: 'texto', nombre: 'De qué trata', tipo: 'largo', maximo: 400 },
+      { clave: 'foto', nombre: 'Foto', tipo: 'foto', opcional: true },
     ],
   },
   terminos: {

@@ -12,13 +12,18 @@ Página de una carrera de Psicopedagogía donde se puede pedir una cita con el g
 
 - **Pedir una cita.** Eliges con quién, el día y la hora entre las que están libres de verdad. Desde tu cuenta la cambias o la cancelas hasta dos horas antes.
 - **Armar el horario.** Eliges hasta siete materias y dices qué no quieres: puentes, sábados, entrar temprano o salir tarde. La página prueba todas las combinaciones, y si ninguna sirve, dice qué choca. Se imprime o se guarda en tu cuenta.
-- **Recorrer la malla**, los docentes y los cursos de posgrado, con una página para cada materia.
+- **Recorrer la malla** por semestre y por área. Al pasar por una materia se marcan la que se necesita antes y las que abre después.
+- **Conocer la carrera**: pregrado, posgrado, docentes, la Sociedad Científica Estudiantil, la Zona de Aprendizaje, las obras sociales y Sembrando Semillas.
 - **Leer noticias**, comentarlas, y buscar en la **Psicopedia**, un diccionario corto con consejos prácticos.
 - **Pedir algo de la tienda** de Pulpi con una foto del comprobante. No se cobra nada.
 
 | Pedir una cita | Armar el horario |
 | :---: | :---: |
 | ![Elegir con quién, el día y la hora](docs/citas.png) | ![Armador de horarios](docs/horarios.png) |
+
+| La malla | La Sociedad Científica Estudiantil |
+| :---: | :---: |
+| ![Malla por semestre y área](docs/malla.png) | ![Página de la SCE](docs/sce.png) |
 
 ## El panel
 
@@ -34,6 +39,7 @@ Página de una carrera de Psicopedagogía donde se puede pedir una cita con el g
 | Escribir apuntes de una cita | | Solo los lee quien los escribe | No |
 | Horas de atención y días libres | | Las suyas | Todas |
 | Noticias, materias, docentes, cursos, Psicopedia, productos y frases | | | Sí |
+| Textos y actividades de cada página | | | Sí |
 | Revisar comentarios y pedidos, dar permisos a cuentas | | | Sí |
 
 <p align="center"><img src="docs/celular.png" alt="La página en el celular" width="260"> <img src="docs/celular-agenda.png" alt="La agenda en el celular" width="260"></p>
@@ -107,7 +113,7 @@ npm run build && npm run test:navegador           # recorrido con el servidor
 npm run build:demo && npm run test:navegador demo # el mismo, sin servidor
 ```
 
-El recorrido crea una cuenta, pide una cita, la confirma desde el panel, publica una noticia, revisa un comentario y aprueba un pedido. También comprueba que nada se salga de la pantalla a 1280, 390 y 320 px. Necesita Google Chrome.
+El recorrido crea una cuenta, pide una cita, la confirma desde el panel, publica una noticia, cambia la página de la SCE, revisa un comentario y aprueba un pedido. También comprueba que nada se salga de la pantalla a 1280, 390 y 320 px. Necesita Google Chrome.
 
 ## Historia
 
@@ -115,7 +121,7 @@ Nació en 2024 como proyecto final de Tecnología Web 1, para un cliente real: l
 
 ![Versión original](docs/version-original.png)
 
-Esta versión conserva a Pulpi, el armador de horarios, la Psicopedia, la tienda y el panel. Se agregaron las citas con su agenda, el permiso para quien atiende, las explicaciones del armador y la demostración sin servidor.
+Esta versión conserva a Pulpi, los colores, las tarjetas que giran, la malla, las secciones de la carrera, el armador de horarios, la Psicopedia, la tienda y el panel. Se agregaron las citas con su agenda, el permiso para quien atiende, las explicaciones del armador y la demostración sin servidor.
 
 ## Límites
 

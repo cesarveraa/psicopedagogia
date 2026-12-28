@@ -66,13 +66,34 @@ try {
   await paso('Las páginas públicas caben en 1280, 390 y 320 px', async () => {
     for (const ancho of [1280, 390, 320]) {
       await p.setViewportSize({ width: ancho, height: 860 });
-      for (const r of ['/', '/carrera', '/horarios', '/citas', '/noticias', '/psicopedia', '/tienda', '/cuenta', '/noticias/feria-de-juegos-que-ensenan', '/materias/didactica-general']) {
+      for (const r of ['/', '/carrera', '/posgrado', '/nosotros', '/sce', '/zona', '/iglesia', '/semillas', '/horarios', '/citas', '/noticias', '/psicopedia', '/tienda', '/cuenta', '/noticias/feria-de-juegos-que-ensenan', '/materias/didactica-general']) {
         await p.goto(URL_ + r); await p.locator('h1').first().waitFor(); await cabe(`${r} a ${ancho}`);
       }
     }
     await p.setViewportSize({ width: 1280, height: 860 });
-    await ir('/'); await foto('inicio'); await ir('/carrera'); await foto('carrera');
+    await ir('/'); await foto('inicio'); await ir('/carrera'); await foto('carrera'); await p.locator('#malla').evaluate((e) => e.scrollIntoView()); await foto('malla'); await ir('/sce'); await foto('sce');
     await p.goto(`${URL_}/no-existe`); await ver('Aquí no hay nada');
+  });
+
+  await paso('El menú abre cada sección, y el buscador lleva a las noticias', async () => {
+    await ir('/');
+    const abrir = (t) => p.locator('.cabecera summary', { hasText: t }).click();
+    await abrir('Formación'); await abrir('Investigación');
+    assert.equal(await p.locator('.cabecera details[open]').count(), 1, 'Quedó más de un submenú abierto');
+    await p.keyboard.press('Escape'); assert.equal(await p.locator('.cabecera details[open]').count(), 0);
+    await abrir('Investigación'); await p.locator('.cabecera').getByRole('link', { name: 'SCE' }).click();
+    await p.getByRole('heading', { name: 'Sociedad Científica Estudiantil' }).waitFor();
+    await p.getByLabel('Buscar en las noticias').fill('miedo'); await p.keyboard.press('Enter');
+    await p.locator('.nota').first().waitFor(); await p.waitForFunction(() => document.querySelectorAll('.nota').length === 1); await ver('Taller: leer sin miedo');
+  });
+
+  await paso('Las tarjetas giran con el teclado y la malla marca los requisitos', async () => {
+    await ir('/nosotros'); const mision = p.locator('.giro').first();
+    await mision.getByRole('button', { name: 'Misión' }).press('Enter'); await boton('Dar la vuelta', mision).waitFor();
+    await ver('Formar profesionales psicopedagogos', mision); await boton('Dar la vuelta', mision).press('Enter'); await mision.getByRole('button', { name: 'Misión' }).waitFor();
+    await ir('/carrera'); await p.locator('.casillero', { hasText: 'Didáctica General' }).first().waitFor();
+    await p.locator('a.casillero[href*="didactica-general"]').hover();
+    await p.locator('.casillero.antes', { hasText: 'Teorías del Aprendizaje' }).waitFor(); await p.locator('.casillero.despues', { hasText: 'Currículo y Planificación' }).waitFor();
   });
 
   await paso('Alguien nuevo elige una hora, crea su cuenta y pide la cita', async () => {
@@ -117,6 +138,20 @@ try {
     assert.equal(await p.locator('.escrito img').count(), 0, 'El texto metió una etiqueta');
     await p.waitForFunction(() => [...document.querySelectorAll('.lectura img')].every((i) => i.naturalWidth > 0));
     await ir('/noticias'); await ver('Una noticia de la prueba');
+  });
+
+  await paso('Cambia un texto de la SCE y agrega una actividad con foto', async () => {
+    await ir('/panel#paginas'); await boton('Sociedad Científica Estudiantil').click();
+    assert.equal(await boton('Borrar').count(), 0, 'Un texto fijo se puede borrar');
+    await p.getByRole('textbox', { name: 'Texto', exact: true }).fill('Investigamos **de lunes a sábado**.'); await boton('Guardar').click(); await ver('Guardado.');
+    await ir('/panel#actividades'); await boton('Nueva actividad').click();
+    await p.getByLabel('Título', { exact: true }).fill('Actividad de la prueba'); await p.getByLabel('Tema').fill('Ensayo'); await p.getByLabel('De qué trata').fill('Se guarda y se ve.');
+    await p.locator('.campo-foto input[type=file]').setInputFiles('public/pulpi.webp'); await p.locator('.campo-foto img').waitFor();
+    await boton('Guardar').click(); await ver('Guardado.');
+    await ir('/sce'); await ver('de lunes a sábado');
+    const tarjeta = p.locator('.giro', { hasText: 'Actividad de la prueba' }); await tarjeta.scrollIntoViewIfNeeded();
+    await p.waitForFunction(() => [...document.querySelectorAll('.giro .foto')].some((i) => i.naturalWidth > 0));
+    await tarjeta.locator('.frente').click(); await ver('Se guarda y se ve.', tarjeta);
   });
 
   await paso('Nora comenta, y se publica cuando lo revisan', async () => {
@@ -166,7 +201,7 @@ try {
     await entrar('admin@example.com');
     for (const ancho of [390, 320]) {
       await p.setViewportSize({ width: ancho, height: 860 });
-      for (const s of ['resumen', 'citas', 'atencion', 'noticias', 'comentarios', 'psicopedia', 'materias', 'docentes', 'cursos', 'productos', 'pedidos', 'frases', 'cuentas']) {
+      for (const s of ['resumen', 'citas', 'atencion', 'noticias', 'comentarios', 'terminos', 'paginas', 'actividades', 'materias', 'docentes', 'cursos', 'productos', 'pedidos', 'frases', 'cuentas']) {
         await ir(`/panel#${s}`); await p.locator('.cuerpo h1').waitFor(); await p.waitForTimeout(demo ? 80 : 150); await cabe(`panel ${s} a ${ancho}`);
       }
     }
